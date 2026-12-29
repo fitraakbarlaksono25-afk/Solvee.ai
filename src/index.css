@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Deep Pitch-Black / OLED Dark Theme Override */
+html.dark {
+  color-scheme: dark;
+  --color-slate-950: #000000;
+  --color-slate-900: #070709;
+  --color-slate-800: #17171c;
+  --color-slate-700: #26262e;
+  --color-slate-600: #3f3f49;
+}
+
+html.dark body {
+  background-color: #000000;
+  color: #f4f4f5;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.bs-hscroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.bs-hscroll::-webkit-scrollbar {
+  height: 4px;
+}
+.bs-hscroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.bs-hscroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+.bs-hscroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(16, 185, 129, 0.55);
+}

@@ -1,0 +1,8 @@
+{
+  "firestore": {
+    "databaseId": "ai-studio-solvee-ca4ec5f2-e240-4d00-b085-2b1c178f30b4",
+    "rules": "firestore.rules",
+    "edition": "ENTERPRISE",
+    "dataAccessMode": "FIRESTORE_NATIVE"
+  }
+}

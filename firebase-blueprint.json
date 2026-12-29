@@ -1,0 +1,1308 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun pengguna, kuota pemindaian harian, dan status paket langganan.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["free", "pro"]
+        },
+        "dailyScanDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "dailyScanCount": {
+          "type": "integer"
+        },
+        "dailyRefreshDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "dailyRefreshCount": {
+          "type": "integer"
+        },
+        "dailyChatDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "dailyChatCount": {
+          "type": "integer"
+        },
+        "customChatLimit": {
+          "type": "integer"
+        },
+        "customScanLimit": {
+          "type": "integer"
+        },
+        "isChatBlocked": {
+          "type": "boolean"
+        },
+        "proReceipt": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^[a-zA-Z0-9_\\-]+\\.[a-f0-9]{64}$"
+        },
+        "proExpiresAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "paymentRef": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^PAY_[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "planTier", "dailyScanDate", "dailyScanCount", "createdAt", "updatedAt"]
+    },
+    "SavedTradePlan": {
+      "title": "SavedTradePlan",
+      "description": "Rencana eksekusi trade yang disimpan oleh masing-masing pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Menunggu Entry", "Aktif", "Hit TP", "Hit SL"]
+        },
+        "patternName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "params": {
+          "type": "object"
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "status", "patternName", "params", "metrics", "createdAt", "updatedAt"]
+    },
+    "BillingInvoice": {
+      "title": "BillingInvoice",
+      "description": "Riwayat transaksi pembayaran paket Pro pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["pro"]
+        },
+        "amountIdr": {
+          "type": "integer"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "paymentRef": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^PAY_[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "planTier", "amountIdr", "paymentMethod", "paymentRef", "status", "createdAt"]
+    },
+    "BillingOrder": {
+      "title": "BillingOrder",
+      "description": "Ringkasan transaksi pembayaran Pro untuk laporan dashboard Admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "userDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["pro"]
+        },
+        "amountIdr": {
+          "type": "integer"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "paymentRef": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 80,
+          "pattern": "^PAY_[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "userEmail", "userDisplayName", "planTier", "amountIdr", "paymentMethod", "paymentRef", "status", "createdAt"]
+    },
+    "PaymentMethodConfig": {
+      "title": "PaymentMethodConfig",
+      "description": "Konfigurasi metode pembayaran yang dikelola oleh Admin untuk halaman checkout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["qris", "bank_transfer", "ewallet", "card_gateway"]
+        },
+        "accountNumber": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "accountHolder": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "qrImageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(/api/payments/qris/qris_[a-zA-Z0-9_\\-]+\\.(png|jpg|jpeg|webp)|https://.+)?$"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "code", "type", "accountNumber", "accountHolder", "instructions", "isActive", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "CustomPage": {
+      "title": "CustomPage",
+      "description": "Halaman kustom yang dibuat dan dikelola oleh Admin melalui List Pages.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Panduan", "Edukasi", "Legal", "Pengumuman", "Produk"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "draft"]
+        },
+        "showInNav": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "slug", "title", "subtitle", "category", "content", "status", "showInNav", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Pengaturan global aplikasi yang dikelola oleh Admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "freeDailyScanLimit": {
+          "type": "integer"
+        },
+        "freeDailyChatLimit": {
+          "type": "integer"
+        },
+        "proMonthlyPriceIdr": {
+          "type": "integer"
+        },
+        "proYearlyPriceIdr": {
+          "type": "integer"
+        },
+        "maintenanceBanner": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "allowCustomAssetLookup": {
+          "type": "boolean"
+        },
+        "allowCustomAiSkills": {
+          "type": "boolean"
+        },
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["emerald", "indigo", "violet", "amber", "rose", "cyan", "blue"]
+        },
+        "surfaceTheme": {
+          "type": "string",
+          "enum": ["auto", "oled_black", "midnight", "slate_dark", "light"]
+        },
+        "bannerTone": {
+          "type": "string",
+          "enum": ["amber", "emerald", "indigo", "rose"]
+        },
+        "heroBadgeText": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heroTitleOverride": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "heroSubtitleOverride": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "promoWidgetTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "promoWidgetBody": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "promoWidgetActionPage": {
+          "type": "string",
+          "enum": ["none", "demo", "intel", "quant", "agents", "community", "financials", "news", "pro_modal"]
+        },
+        "promoWidgetActionLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "showLivePulseBar": {
+          "type": "boolean"
+        },
+        "hiddenNavCsv": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "customCss": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "footerTextOverride": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "siteSeo": {
+          "type": "object",
+          "description": "Pengaturan SEO meta tags dinamis (title, description, OG tags, keywords)."
+        },
+        "siteContact": {
+          "type": "object",
+          "description": "Kontak dukungan resmi & tautan media sosial."
+        },
+        "siteNav": {
+          "type": "object",
+          "description": "Konfigurasi navigasi sidebar, label kustom, dan 4 slot mobile bottom bar."
+        },
+        "siteLanding": {
+          "type": "object",
+          "description": "Pengaturan seksi dan teks tombol halaman utama (landing page)."
+        },
+        "siteFeatures": {
+          "type": "object",
+          "description": "Saklar modul global, judul default spreadsheet, dan whitelist pengguna Trading Live, Bot Trading Live, serta Bot Connect Binance (liveTradingAllowedUsers, liveBotAllowedUsers, binanceBotAllowedUsers)."
+        },
+        "siteDesign": {
+          "type": "object",
+          "description": "Preset tipografi, radius kartu, kepadatan UI, dan gaya sidebar."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "freeDailyScanLimit", "proMonthlyPriceIdr", "proYearlyPriceIdr", "maintenanceBanner", "allowCustomAssetLookup", "updatedBy", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Daftar administrator tambahan yang diotorisasi oleh admin utama.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "DemoWallet": {
+      "title": "DemoWallet",
+      "description": "Saldo virtual, realisasi PnL, dan statistik performa demo trading milik pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "balanceUsd": {
+          "type": "number"
+        },
+        "initialBalanceUsd": {
+          "type": "number"
+        },
+        "realizedPnlUsd": {
+          "type": "number"
+        },
+        "totalTrades": {
+          "type": "integer"
+        },
+        "winningTrades": {
+          "type": "integer"
+        },
+        "resetCount": {
+          "type": "integer"
+        },
+        "displayCurrency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 6,
+          "pattern": "^[A-Z]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "balanceUsd", "initialBalanceUsd", "realizedPnlUsd", "totalTrades", "winningTrades", "resetCount", "updatedAt"]
+    },
+    "DemoPosition": {
+      "title": "DemoPosition",
+      "description": "Posisi demo trading terbuka, pending limit order, dan riwayat eksekusi milik pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "assetClass": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "IDR"]
+        },
+        "side": {
+          "type": "string",
+          "enum": ["LONG", "SHORT"]
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["MARKET", "LIMIT"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "OPEN", "CLOSED", "CANCELED"]
+        },
+        "leverage": {
+          "type": "number"
+        },
+        "marginUsd": {
+          "type": "number"
+        },
+        "notionalUsd": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "entryPrice": {
+          "type": "number"
+        },
+        "limitPrice": {
+          "type": "number"
+        },
+        "takeProfitPrice": {
+          "type": "number"
+        },
+        "stopLossPrice": {
+          "type": "number"
+        },
+        "liquidationPrice": {
+          "type": "number"
+        },
+        "exitPrice": {
+          "type": "number"
+        },
+        "realizedPnlUsd": {
+          "type": "number"
+        },
+        "fxUsdIdr": {
+          "type": "number"
+        },
+        "closeReason": {
+          "type": "string",
+          "enum": ["ACTIVE", "MANUAL", "TP", "SL", "LIQUIDATED", "CANCELED"]
+        },
+        "timeframe": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "openedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "closedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "symbol", "assetName", "assetClass", "currency", "side", "orderType", "status", "leverage", "marginUsd", "notionalUsd", "quantity", "entryPrice", "fxUsdIdr", "closeReason", "timeframe", "openedAt", "createdAt", "updatedAt"]
+    },
+    "CommunityProfile": {
+      "title": "CommunityProfile",
+      "description": "Profil publik anggota komunitas (tanpa PII), catatan keaktifan, lama bergabung, dan lencana tier.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "avatarTone": { "type": "string", "enum": ["emerald", "blue", "amber", "rose", "slate", "indigo"] },
+        "personaStyle": { "type": "string", "maxLength": 140 },
+        "isAiAgent": { "type": "boolean" },
+        "joinedAt": { "type": "string", "maxLength": 40 },
+        "threadCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "chatCount": { "type": "integer" },
+        "karmaPoints": { "type": "integer" },
+        "badgeTier": { "type": "string", "enum": ["Warga Baru", "Trader Aktif", "Kontributor Andal", "Sesepuh Pasar", "Legenda Lantai Bursa"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "createdByUid", "handle", "displayName", "bio", "avatarTone", "personaStyle", "isAiAgent", "joinedAt", "threadCount", "commentCount", "chatCount", "karmaPoints", "badgeTier", "createdAt", "updatedAt"]
+    },
+    "CommunityThread": {
+      "title": "CommunityThread",
+      "description": "Thread diskusi bergaya Reddit dengan topik pasar, upvote/downvote, dan tag aset.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorDisplayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorBadge": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorJoinedAt": { "type": "string", "maxLength": 40 },
+        "isAiAuthor": { "type": "boolean" },
+        "category": { "type": "string", "enum": ["Crypto & Web3", "Saham IDX", "Saham US", "Forex & Emas", "Analisa & Setup", "Curhat Trader"] },
+        "ticker": { "type": "string", "maxLength": 24 },
+        "bias": { "type": "string", "enum": ["Bullish", "Bearish", "Diskusi"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "body": { "type": "string", "minLength": 3, "maxLength": 5000 },
+        "upvotes": { "type": "integer" },
+        "downvotes": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "createdByUid", "authorHandle", "authorDisplayName", "authorBadge", "authorJoinedAt", "isAiAuthor", "category", "ticker", "bias", "title", "body", "upvotes", "downvotes", "commentCount", "createdAt", "updatedAt"]
+    },
+    "ThreadVote": {
+      "title": "ThreadVote",
+      "description": "Status suara (upvote/downvote) per pengguna pada satu thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "direction": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "direction", "updatedAt"]
+    },
+    "CommunityComment": {
+      "title": "CommunityComment",
+      "description": "Komentar dan balasan bertingkat pada thread komunitas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorDisplayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorBadge": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorJoinedAt": { "type": "string", "maxLength": 40 },
+        "isAiAuthor": { "type": "boolean" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2500 },
+        "upvotes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadId", "parentId", "authorId", "createdByUid", "authorHandle", "authorDisplayName", "authorBadge", "authorJoinedAt", "isAiAuthor", "body", "upvotes", "createdAt", "updatedAt"]
+    },
+    "DiscussionMessage": {
+      "title": "DiscussionMessage",
+      "description": "Pesan obrolan real-time dalam modul ruang diskusi per kanal topik.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "enum": ["lantai-utama", "sinyal-crypto", "saham-ihsg-us", "curhat-margin"] },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorDisplayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorBadge": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorJoinedAt": { "type": "string", "maxLength": 40 },
+        "isAiAuthor": { "type": "boolean" },
+        "replyToHandle": { "type": "string", "maxLength": 40 },
+        "replyToSnippet": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "authorId", "createdByUid", "authorHandle", "authorDisplayName", "authorBadge", "authorJoinedAt", "isAiAuthor", "replyToHandle", "replyToSnippet", "message", "likes", "createdAt"]
+    },
+    "CustomAiSkill": {
+      "title": "CustomAiSkill",
+      "description": "Keahlian AI kustom dan instruksi sistem yang dibuat oleh pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "promptDirective": { "type": "string", "minLength": 5, "maxLength": 4000 },
+        "triggerKeywords": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 40 }
+        },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "description", "promptDirective", "triggerKeywords", "enabled", "createdAt", "updatedAt"]
+    },
+    "KnowledgeEntry": {
+      "title": "KnowledgeEntry",
+      "description": "Basis pengetahuan & insight niche BullScope (trading, quant, SMC, makro, forensik, on-chain, risiko, dan panduan fitur) untuk chat AI tanpa kuota Gemini.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Quant & StatArb",
+            "Price Action & SMC",
+            "Makroekonomi",
+            "Forensik Keuangan",
+            "OnChain & Whale",
+            "Manajemen Risiko",
+            "Platform & Fitur",
+            "Saham IDX & US",
+            "Crypto & Komoditas"
+          ]
+        },
+        "agentIds": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 40 }
+        },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 40 }
+        },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "insightMarkdown": { "type": "string", "minLength": 20, "maxLength": 6000 },
+        "actionableTips": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 240 }
+        },
+        "relatedSymbols": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 24 }
+        },
+        "suggestedActionType": {
+          "type": "string",
+          "enum": ["none", "open_demo", "open_quant", "open_report"]
+        },
+        "suggestedActionSymbol": { "type": "string", "maxLength": 24 },
+        "suggestedActionLabel": { "type": "string", "maxLength": 60 },
+        "source": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "hitCount": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "category", "agentIds", "title", "keywords", "summary",
+        "insightMarkdown", "actionableTips", "relatedSymbols",
+        "suggestedActionType", "suggestedActionSymbol", "suggestedActionLabel",
+        "source", "hitCount", "isActive", "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "PublishedTechnicalStrategy": {
+      "title": "PublishedTechnicalStrategy",
+      "description": "Strategi teknikal otomatis maupun komunitas yang dipublikasikan untuk diterapkan langsung pada chart demo trading.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorHandle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorDisplayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "authorBadge": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "symbol": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "timeframe": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "bias": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "patternName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "reasoningBody": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "overlays": { "type": "array", "items": { "type": "string", "maxLength": 24 } },
+        "subPanes": { "type": "array", "items": { "type": "string", "maxLength": 24 } },
+        "entryPrice": { "type": "number" },
+        "stopLossPrice": { "type": "number" },
+        "takeProfitPrice": { "type": "number" },
+        "confidenceText": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "upvotes": { "type": "integer" },
+        "usageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "createdByUid", "authorHandle", "authorDisplayName", "authorBadge",
+        "title", "symbol", "timeframe", "bias", "patternName", "summary", "reasoningBody",
+        "overlays", "subPanes", "entryPrice", "stopLossPrice", "takeProfitPrice",
+        "confidenceText", "upvotes", "usageCount", "createdAt", "updatedAt"
+      ]
+    },
+    "TopupRequest": {
+      "title": "TopupRequest",
+      "description": "Pengajuan top up deposit saldo akun real trading oleh pengguna untuk diverifikasi dan disetujui Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "userDisplayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["IDR", "USD"] },
+        "amountUsd": { "type": "number" },
+        "paymentMethodName": { "type": "string", "maxLength": 80 },
+        "paymentMethodCode": { "type": "string", "maxLength": 40 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "transferNote": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "approvedAt": { "type": "string", "maxLength": 50 },
+        "approvedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "userEmail", "userDisplayName", "amount", "currency",
+        "amountUsd", "paymentMethodName", "paymentMethodCode", "senderName",
+        "transferNote", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "BotState": {
+      "title": "BotState",
+      "description": "Konfigurasi disiplin, modal alokasi, resiko, rasio R:R, dan statistik performa bot trading per pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "status": { "type": "string", "enum": ["idle", "running", "paused", "stopped_drawdown", "stopped_insufficient_balance"] },
+        "allocatedCapitalUsd": { "type": "number" },
+        "riskPerTradePct": { "type": "number" },
+        "targetRatio": { "type": "number" },
+        "assetClass": { "type": "string", "enum": ["all", "crypto", "us_stocks", "idx_stocks", "forex", "commodities"] },
+        "timeframe": { "type": "string", "maxLength": 16 },
+        "directionBias": { "type": "string", "enum": ["both", "long", "short"] },
+        "leverage": { "type": "number" },
+        "maxOpenPositions": { "type": "integer" },
+        "maxDailyDrawdownPct": { "type": "number" },
+        "scanIntervalSec": { "type": "integer" },
+        "autoBreakevenAt1R": { "type": "boolean" },
+        "trailingStopAt15R": { "type": "boolean" },
+        "minConfidenceScore": { "type": "integer" },
+        "botRealizedPnlUsd": { "type": "number" },
+        "botTotalTrades": { "type": "integer" },
+        "botWinningTrades": { "type": "integer" },
+        "dailyPnlUsd": { "type": "number" },
+        "dailyDate": { "type": "string", "maxLength": 16 },
+        "consecutiveWins": { "type": "integer" },
+        "consecutiveLosses": { "type": "integer" },
+        "bestTradeUsd": { "type": "number" },
+        "worstTradeUsd": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "status", "allocatedCapitalUsd", "riskPerTradePct", "targetRatio",
+        "assetClass", "timeframe", "directionBias", "leverage", "maxOpenPositions",
+        "maxDailyDrawdownPct", "scanIntervalSec", "autoBreakevenAt1R", "trailingStopAt15R",
+        "minConfidenceScore", "botRealizedPnlUsd", "botTotalTrades", "botWinningTrades",
+        "dailyPnlUsd", "dailyDate", "consecutiveWins", "consecutiveLosses",
+        "bestTradeUsd", "worstTradeUsd", "updatedAt"
+      ]
+    },
+    "BotTrade": {
+      "title": "BotTrade",
+      "description": "Riwayat dan posisi aktif yang dieksekusi oleh Bot Trading Otonom milik pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "symbol": { "type": "string", "maxLength": 32 },
+        "assetName": { "type": "string", "maxLength": 100 },
+        "assetClass": { "type": "string", "maxLength": 32 },
+        "currency": { "type": "string", "enum": ["USD", "IDR"] },
+        "side": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "leverage": { "type": "number" },
+        "marginUsd": { "type": "number" },
+        "notionalUsd": { "type": "number" },
+        "quantity": { "type": "number" },
+        "entryPrice": { "type": "number" },
+        "markPrice": { "type": "number" },
+        "stopLossPrice": { "type": "number" },
+        "initialStopLossPrice": { "type": "number" },
+        "takeProfitPrice": { "type": "number" },
+        "liquidationPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "riskUsd": { "type": "number" },
+        "targetRewardUsd": { "type": "number" },
+        "targetRatio": { "type": "number" },
+        "realizedPnlUsd": { "type": "number" },
+        "realizedRMultiple": { "type": "number" },
+        "closeReason": { "type": "string", "enum": ["ACTIVE", "TP", "SL", "TRAILING_SL", "BREAKEVEN_SL", "MANUAL", "LIQUIDATED", "DRAWDOWN_GUARD"] },
+        "movedToBreakeven": { "type": "boolean" },
+        "strategyPattern": { "type": "string", "maxLength": 100 },
+        "rsiAtEntry": { "type": "number" },
+        "timeframe": { "type": "string", "maxLength": 16 },
+        "fxUsdIdr": { "type": "number" },
+        "openedAt": { "type": "string", "maxLength": 40 },
+        "closedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "symbol", "assetName", "assetClass", "currency", "side", "status",
+        "leverage", "marginUsd", "notionalUsd", "quantity", "entryPrice", "markPrice",
+        "stopLossPrice", "initialStopLossPrice", "takeProfitPrice", "riskUsd", "targetRewardUsd",
+        "targetRatio", "closeReason", "movedToBreakeven", "strategyPattern", "rsiAtEntry",
+        "timeframe", "fxUsdIdr", "openedAt", "createdAt", "updatedAt"
+      ]
+    },
+    "LiveTradingApplication": {
+      "title": "LiveTradingApplication",
+      "description": "Formulir pengajuan akun trading live (KYC & S&K Hukum Indonesia).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phoneNumber": { "type": "string", "minLength": 7, "maxLength": 32 },
+        "birthDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "nationality": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "province": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "idType": { "type": "string", "enum": ["KTP", "PASPOR", "SIM"] },
+        "idNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "occupation": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sourceOfFunds": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "annualIncomeRange": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tradingExperience": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "riskTolerance": { "type": "string", "enum": ["Konservatif", "Moderat", "Agresif"] },
+        "interestedInstruments": { "type": "array" },
+        "initialCapitalPlan": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "termsVersion": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "agreeTerms": { "type": "boolean" },
+        "agreeRisk": { "type": "boolean" },
+        "agreeNonBroker": { "type": "boolean" },
+        "agreeDataTruth": { "type": "boolean" },
+        "electronicSignature": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "reviewedAt": { "type": "string", "maxLength": 50 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "userEmail", "fullName", "phoneNumber", "birthDate",
+        "nationality", "country", "province", "city", "address", "idType", "idNumber",
+        "occupation", "sourceOfFunds", "annualIncomeRange", "tradingExperience",
+        "riskTolerance", "interestedInstruments", "initialCapitalPlan", "notes",
+        "termsVersion", "agreeTerms", "agreeRisk", "agreeNonBroker", "agreeDataTruth",
+        "electronicSignature", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "MarketSubmission": {
+      "title": "MarketSubmission",
+      "description": "Pengajuan IPO dan Airdrop yang harus disetujui Admin sebelum ditampilkan pada halaman publik (tanpa PII email).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submissionType": { "type": "string", "enum": ["ipo", "airdrop"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "submittedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "submittedByName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ticker": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "marketOrNetwork": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "categoryOrSector": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "stageOrStatus": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "costOrCurrency": { "type": "string", "maxLength": 40 },
+        "numericLow": { "type": "number" },
+        "numericHigh": { "type": "number" },
+        "officialUrl": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "reviewedAt": { "type": "string", "maxLength": 50 },
+        "reviewedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "submissionType", "status", "submittedByUid", "submittedByName",
+        "title", "ticker", "marketOrNetwork", "categoryOrSector", "stageOrStatus",
+        "costOrCurrency", "numericLow", "numericHigh", "officialUrl", "summary",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CompetitionRound": {
+      "title": "CompetitionRound",
+      "description": "Counter kuota harian peserta manusia Lomba Trading (Demo) maksimal 15 orang per hari WIB.",
+      "type": "object",
+      "properties": {
+        "roundDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "humanCount": { "type": "integer" },
+        "maxHumans": { "type": "integer" },
+        "lastEntryId": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roundDate", "humanCount", "maxHumans", "lastEntryId", "updatedAt"]
+    },
+    "CompetitionEntry": {
+      "title": "CompetitionEntry",
+      "description": "Entri publik peserta manusia Lomba Trading (Demo) tanpa data PII kontak.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roundDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "minLength": 10, "maxLength": 10 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "participantType": { "type": "string", "enum": ["human"] },
+        "primarySymbol": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "assetClass": { "type": "string", "enum": ["crypto", "forex", "commodities", "us_stocks", "idx_stocks"] },
+        "strategyName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "strategyStyle": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "strategySummary": { "type": "string", "minLength": 5, "maxLength": 320 },
+        "timeframe": { "type": "string", "minLength": 2, "maxLength": 8 },
+        "bias": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "leverage": { "type": "integer" },
+        "riskPercent": { "type": "number" },
+        "targetRatio": { "type": "number" },
+        "initialCapitalUsd": { "type": "number" },
+        "currentEquityUsd": { "type": "number" },
+        "roiPct": { "type": "number" },
+        "winRatePct": { "type": "number" },
+        "totalTrades": { "type": "integer" },
+        "maxDrawdownPct": { "type": "number" },
+        "profitFactor": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "roundDate", "userId", "displayName", "participantType",
+        "primarySymbol", "assetClass", "strategyName", "strategyStyle",
+        "strategySummary", "timeframe", "bias", "leverage", "riskPercent",
+        "targetRatio", "initialCapitalUsd", "currentEquityUsd", "roiPct",
+        "winRatePct", "totalTrades", "maxDrawdownPct", "profitFactor",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "CompetitionEntryContact": {
+      "title": "CompetitionEntryContact",
+      "description": "Data kontak minimal peserta lomba (privat, hanya pemilik atau admin).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contact": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contact", "createdAt", "updatedAt"]
+    },
+    "BusinessAnalysis": {
+      "title": "BusinessAnalysis",
+      "description": "Analisa keuangan dan rencana perbaikan usaha privat milik masing-masing pengguna.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "input": {
+          "type": "object"
+        },
+        "products": {
+          "type": "array"
+        },
+        "completedActionIds": {
+          "type": "array"
+        },
+        "summary": {
+          "type": "object"
+        }
+      },
+      "required": ["id", "userId", "savedAt", "updatedAt", "input", "products", "completedActionIds", "summary"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna privat berisi kuota harian dan status langganan."
+    },
+    "/users/{userId}/customSkills/{skillId}": {
+      "schema": { "$ref": "#/entities/CustomAiSkill" },
+      "description": "Keahlian AI kustom milik pengguna."
+    },
+    "/users/{userId}/savedPlans/{planId}": {
+      "schema": { "$ref": "#/entities/SavedTradePlan" },
+      "description": "Rencana trade tersimpan milik pengguna."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/BillingInvoice" },
+      "description": "Catatan invoice pembayaran upgrade Pro milik pengguna."
+    },
+    "/users/{userId}/demoWallet/{walletId}": {
+      "schema": { "$ref": "#/entities/DemoWallet" },
+      "description": "Saldo akun real trading milik pengguna."
+    },
+    "/users/{userId}/demoPositions/{positionId}": {
+      "schema": { "$ref": "#/entities/DemoPosition" },
+      "description": "Order dan posisi real trading milik pengguna."
+    },
+    "/users/{userId}/botState/{stateId}": {
+      "schema": { "$ref": "#/entities/BotState" },
+      "description": "Konfigurasi dan statistik status Bot Trading Otonom milik pengguna."
+    },
+    "/users/{userId}/botTrades/{tradeId}": {
+      "schema": { "$ref": "#/entities/BotTrade" },
+      "description": "Posisi aktif dan riwayat transaksi Bot Trading Otonom milik pengguna."
+    },
+    "/users/{userId}/businessAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/BusinessAnalysis" },
+      "description": "Arsip analisa bisnis privat per akun pemilik (hanya dapat diakses pemilik atau admin)."
+    },
+    "/billingOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/BillingOrder" },
+      "description": "Ringkasan pembayaran Pro untuk ringkasan pendapatan Admin."
+    },
+    "/topupRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/TopupRequest" },
+      "description": "Pengajuan top up saldo trading yang menunggu atau sudah diproses oleh Admin."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethodConfig" },
+      "description": "Konfigurasi metode pembayaran yang dikelola Admin."
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/CustomPage" },
+      "description": "Halaman kustom yang dibuat Admin melalui List Pages."
+    },
+    "/appSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Pengaturan kuota, harga paket, dan pengumuman global."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Daftar UID admin terotorisasi."
+    },
+    "/knowledgeBase/{entryId}": {
+      "schema": { "$ref": "#/entities/KnowledgeEntry" },
+      "description": "Basis pengetahuan & insight niche BullScope di Firestore untuk AI Chat tanpa kuota Gemini."
+    },
+    "/communityProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/CommunityProfile" },
+      "description": "Profil anggota komunitas publik (manusia & agen AI) beserta badge keaktifan."
+    },
+    "/communityThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/CommunityThread" },
+      "description": "Thread diskusi bergaya Reddit."
+    },
+    "/communityThreads/{threadId}/votes/{voterId}": {
+      "schema": { "$ref": "#/entities/ThreadVote" },
+      "description": "Vote per pengguna pada thread."
+    },
+    "/communityComments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityComment" },
+      "description": "Komentar bersarang pada thread komunitas."
+    },
+    "/discussionMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/DiscussionMessage" },
+      "description": "Pesan real-time di modul Ruang Diskusi."
+    },
+    "/publishedStrategies/{strategyId}": {
+      "schema": { "$ref": "#/entities/PublishedTechnicalStrategy" },
+      "description": "Strategi teknikal otomatis maupun komunitas yang dapat langsung diterapkan ke chart live trading."
+    },
+    "/liveTradingApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/LiveTradingApplication" },
+      "description": "Pengajuan akses Trading Live beserta verifikasi KYC dan persetujuan hukum ID-LEGAL-v1.0."
+    },
+    "/marketSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/MarketSubmission" },
+      "description": "Antrean moderasi IPO dan Airdrop publik yang hanya tayang setelah disetujui Admin."
+    },
+    "/competitionRounds/{roundDate}": {
+      "schema": { "$ref": "#/entities/CompetitionRound" },
+      "description": "Statistik kuota harian lomba trading demo (maks. 15 trader manusia per hari)."
+    },
+    "/competitionEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CompetitionEntry" },
+      "description": "Data leaderboard publik peserta manusia lomba trading demo (tanpa PII kontak)."
+    },
+    "/competitionEntries/{entryId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CompetitionEntryContact" },
+      "description": "Kontak minimal terisolasi untuk verifikasi pemenang (hanya pemilik & admin)."
+    }
+  }
+}

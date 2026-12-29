@@ -1,0 +1,572 @@
+[
+  {
+    "id": "auto_proto_bybit",
+    "name": "Bybit",
+    "ticker": "TBA",
+    "network": "Ethereum / Bitcoin",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $12,477M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $12,477M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($12,477M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.bybit.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_robinhood",
+    "name": "Robinhood",
+    "ticker": "TBA",
+    "network": "Bitcoin / Ethereum",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $9,915M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $9,915M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($9,915M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://robinhood.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_bitfinex",
+    "name": "Bitfinex",
+    "ticker": "TBA",
+    "network": "Bitcoin / Ethereum",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $9,547M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $9,547M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($9,547M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.bitfinex.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_binance_staked_eth",
+    "name": "Binance staked ETH",
+    "ticker": "TBA",
+    "network": "Ethereum / Binance",
+    "category": "Restaking",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $6,005M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $6,005M di kategori Liquid Staking.",
+    "whyInteresting": "Likuiditas organik tinggi ($6,005M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.binance.com/en/wbeth",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_wbtc",
+    "name": "WBTC",
+    "ticker": "TBA",
+    "network": "Bitcoin",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $5,484M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $5,484M di kategori Bridge.",
+    "whyInteresting": "Likuiditas organik tinggi ($5,484M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://wbtc.network/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_bitget",
+    "name": "Bitget",
+    "ticker": "TBA",
+    "network": "Bitcoin / Solana",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $4,842M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $4,842M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($4,842M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.bitget.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_tenet",
+    "name": "TENET",
+    "ticker": "TBA",
+    "network": "Ethereum",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $3,183M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $3,183M di kategori Bridge.",
+    "whyInteresting": "Likuiditas organik tinggi ($3,183M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://tenet.network/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_binance_bitcoin",
+    "name": "Binance Bitcoin",
+    "ticker": "TBA",
+    "network": "Bitcoin",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $3,175M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $3,175M di kategori Bridge.",
+    "whyInteresting": "Likuiditas organik tinggi ($3,175M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.binance.com/en/collateral-btokens",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_bitstamp",
+    "name": "Bitstamp",
+    "ticker": "TBA",
+    "network": "Bitcoin / Ethereum",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $3,072M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $3,072M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($3,072M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.bitstamp.net/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_htx",
+    "name": "HTX",
+    "ticker": "TBA",
+    "network": "Tron / Bitcoin",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $3,015M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $3,015M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($3,015M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.htx.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_gemini",
+    "name": "Gemini",
+    "ticker": "TBA",
+    "network": "Bitcoin / Ethereum",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $3,003M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $3,003M di kategori CEX.",
+    "whyInteresting": "Likuiditas organik tinggi ($3,003M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://www.gemini.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_proto_sentora_curator",
+    "name": "Sentora Curator",
+    "ticker": "TBA",
+    "network": "Ethereum / Ink",
+    "category": "DeFi",
+    "status": "Retrospektif",
+    "cost": "Modal / LP",
+    "difficulty": "Sedang",
+    "estRewardMin": 1600,
+    "estRewardMax": 8000,
+    "estTimePerWeek": "20-40 mnt/mgg",
+    "funding": "TVL Aktif $2,603M",
+    "deadline": "Snapshot TBA",
+    "description": "Protokol tanpa token terdeteksi otomatis via DeFiLlama dengan TVL $2,603M di kategori Risk Curators.",
+    "whyInteresting": "Likuiditas organik tinggi ($2,603M TVL) tanpa token resmi sering menjadi kandidat kuat distribusi airdrop retrospektif.",
+    "antiSybilTips": "Pertahankan riwayat transaksi alami lintas minggu dan hindari spam volume kecil dari sumber pendanaan wallet yang sama.",
+    "officialUrl": "https://sentora.com/",
+    "tasks": [
+      {
+        "id": "ap1",
+        "text": "Verifikasi domain resmi & audit keamanan protokol",
+        "hint": "Selalu buka tautan dari aggregator terpercaya seperti DeFiLlama."
+      },
+      {
+        "id": "ap2",
+        "text": "Coba interaksi inti (swap/deposit kecil atau bridge)",
+        "hint": "Bangun jejak penggunaan organik minimal 2-4 minggu."
+      },
+      {
+        "id": "ap3",
+        "text": "Pantau pengumuman resmi tokenomics atau sistem poin",
+        "hint": "Aktifkan pengingat berkala di komunitas proyek."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "DeFiLlama Tokenless"
+  },
+  {
+    "id": "auto_ev_69d8e734d905",
+    "name": "Bitcoin reclaims $45K as Japan raises interest rates to 31",
+    "ticker": "EVENT",
+    "network": "Multi-Chain",
+    "category": "AI & DePIN",
+    "status": "Confirmed",
+    "cost": "Gratis ($0)",
+    "difficulty": "Mudah",
+    "estRewardMin": 150,
+    "estRewardMax": 1500,
+    "estTimePerWeek": "10-25 mnt",
+    "funding": "Sumber: Cointelegraph",
+    "deadline": "Berjalan Saat Ini",
+    "description": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+    "whyInteresting": "Event terbaru yang baru terbit pada 18/12/2026, 17.40.44 dan langsung ditambahkan otomatis ke daftar pantauan.",
+    "antiSybilTips": "Selalu verifikasi URL klaim dari akun resmi proyek sebelum menandatangani transaksi wallet.",
+    "officialUrl": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "tasks": [
+      {
+        "id": "ae1",
+        "text": "Baca rincian syarat kelayakan & jadwal snapshot",
+        "hint": "Cek apakah snapshot sudah lewat atau masih terbuka."
+      },
+      {
+        "id": "ae2",
+        "text": "Konfirmasi ulang link resmi proyek sebelum interaksi",
+        "hint": "Hindari situs tiruan beriklan."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "Event Baru Live"
+  },
+  {
+    "id": "auto_ev_6ec86a3bc45f",
+    "name": "Bitget secures Dubai license for spot and margin crypto tr",
+    "ticker": "EVENT",
+    "network": "Multi-Chain",
+    "category": "AI & DePIN",
+    "status": "Confirmed",
+    "cost": "Gas Kecil (<$10)",
+    "difficulty": "Mudah",
+    "estRewardMin": 150,
+    "estRewardMax": 1500,
+    "estTimePerWeek": "10-25 mnt",
+    "funding": "Sumber: Cointelegraph",
+    "deadline": "Berjalan Saat Ini",
+    "description": "Bitget secures Dubai license for spot and margin crypto trading",
+    "whyInteresting": "Event terbaru yang baru terbit pada 18/12/2026, 14.35.31 dan langsung ditambahkan otomatis ke daftar pantauan.",
+    "antiSybilTips": "Selalu verifikasi URL klaim dari akun resmi proyek sebelum menandatangani transaksi wallet.",
+    "officialUrl": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "tasks": [
+      {
+        "id": "ae1",
+        "text": "Baca rincian syarat kelayakan & jadwal snapshot",
+        "hint": "Cek apakah snapshot sudah lewat atau masih terbuka."
+      },
+      {
+        "id": "ae2",
+        "text": "Konfirmasi ulang link resmi proyek sebelum interaksi",
+        "hint": "Hindari situs tiruan beriklan."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "Event Baru Live"
+  },
+  {
+    "id": "auto_ev_3f9c6756d885",
+    "name": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below",
+    "ticker": "EVENT",
+    "network": "Multi-Chain",
+    "category": "AI & DePIN",
+    "status": "Confirmed",
+    "cost": "Gratis ($0)",
+    "difficulty": "Mudah",
+    "estRewardMin": 150,
+    "estRewardMax": 1500,
+    "estTimePerWeek": "10-25 mnt",
+    "funding": "Sumber: Cointelegraph",
+    "deadline": "Berjalan Saat Ini",
+    "description": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+    "whyInteresting": "Event terbaru yang baru terbit pada 18/12/2026, 07.24.15 dan langsung ditambahkan otomatis ke daftar pantauan.",
+    "antiSybilTips": "Selalu verifikasi URL klaim dari akun resmi proyek sebelum menandatangani transaksi wallet.",
+    "officialUrl": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "tasks": [
+      {
+        "id": "ae1",
+        "text": "Baca rincian syarat kelayakan & jadwal snapshot",
+        "hint": "Cek apakah snapshot sudah lewat atau masih terbuka."
+      },
+      {
+        "id": "ae2",
+        "text": "Konfirmasi ulang link resmi proyek sebelum interaksi",
+        "hint": "Hindari situs tiruan beriklan."
+      }
+    ],
+    "isAutoDiscovered": true,
+    "autoDiscoveredAt": "2026-12-20T09:17:11.462Z",
+    "sourceLabel": "Event Baru Live"
+  }
+]

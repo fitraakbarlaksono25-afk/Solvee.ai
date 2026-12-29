@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/657598141_18068192345329923_5030073759804539373_n_d2ccba4f.jpg" />
+    <title>Solvee — Pemindai 10 Aset Bullish & Kalkulator Trade</title>
+    <meta name="description" content="Solvee — pemindai peluang multi-aset dengan analisa teknikal, timeframe kustom, bot trading, dan kalkulator risiko trade lengkap." />
+    <meta property="og:title" content="Solvee — Pemindai 10 Aset Bullish & Kalkulator Trade" />
+    <meta property="og:description" content="Solvee — pemindai peluang multi-aset dengan analisa teknikal, timeframe kustom, bot trading, dan kalkulator risiko trade lengkap." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        var t = localStorage.getItem('bullscope_theme_v1');
+        if (t === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+        var l = localStorage.getItem('bullscope_lang_v1');
+        if (l === 'en' || l === 'id') {
+          document.documentElement.lang = l;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-black dark:text-zinc-100 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
