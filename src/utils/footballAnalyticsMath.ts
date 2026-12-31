@@ -454,6 +454,27 @@ export function analyzeFootballMatch(input: MatchAnalysisInput): MatchAnalysisRe
 
   const marketOptions = [...g1x2.options, ...gOu25.options, ...gBtts.options];
 
+  // ============================================================
+  // LAPISAN LANJUTAN: kalibrasi ensemble, extended markets, dll.
+  // ============================================================
+  const advanced = buildAdvancedLayer(input, {
+    lambdaHome,
+    lambdaAway,
+    pHome,
+    pDraw,
+    pAway,
+    pBttsYes,
+    pBttsNo,
+    matrix,
+    topScores,
+    margin1x2Pct: g1x2.marginPct,
+    marginOu25Pct: gOu25.marginPct,
+    marginBttsPct: gBtts.marginPct,
+    overUnderLines,
+    marketOptions,
+    bestValueOption,
+  });
+
   const doubleChance = [
     { key: '1X', label: '1X (Kandang/Seri)', prob: pHome + pDraw, fairOdds: safeFairOdds(pHome + pDraw) },
     { key: '12', label: '12 (Bukan Seri)', prob: pHome + pAway, fairOdds: safeFairOdds(pHome + pAway) },
