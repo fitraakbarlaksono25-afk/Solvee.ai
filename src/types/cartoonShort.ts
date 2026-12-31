@@ -147,6 +147,62 @@ export interface CartoonActorSpec {
 
 export type CartoonSubtitleStyle = 'shorts-karaoke' | 'bold-yellow' | 'classic-bar';
 
+/**
+ * ChoreographySpec — rencana koreografi & panggung per-adegan yang dirancang AI.
+ * Inilah yang membuat gerakan, kamera, mimik, staging, dan tata panggung
+ * TIDAK lagi seragam antar adegan / antar video.
+ */
+export interface CartoonChoreographySpec {
+  /** Rig kamera multi-layer (dolly / handheld / roll / whip / steadicam / crane) */
+  cameraRig?: 'steadicam' | 'handheld' | 'dolly' | 'crane' | 'whip-pan' | 'dutch-drift' | 'orbit' | 'snap-zoom';
+  /** Intensitas handheld shake 0..1 */
+  handheld?: number;
+  /** Roll kamera maksimum (derajat) */
+  rollDeg?: number;
+  /** Zoom dolly awal -> akhir (1 = statis) */
+  dollyFrom?: number;
+  dollyTo?: number;
+  /** Arah pan utama -1..1 */
+  panBias?: number;
+  /** Komposisi staging aktor */
+  staging?:
+    | 'center-hero'
+    | 'rule-of-thirds'
+    | 'silhouette-frame'
+    | 'two-shot-face-off'
+    | 'back-to-camera'
+    | 'low-angle-tower'
+    | 'high-angle-vulnerable'
+    | 'negative-space-left'
+    | 'negative-space-right';
+  /** Offset horisontal aktor utama (-0.4..0.4) */
+  heroX?: number;
+  /** Offset kedalaman aktor utama (0=fore,1=back) */
+  heroDepth?: number;
+  /** Offset X aktor kedua */
+  secondX?: number;
+  /** Arah hadap aktor utama (-1/0/1) */
+  heroFacing?: -1 | 0 | 1;
+  /** Beat dramatis: detik berapa setelah shot mulai, ada jeda tahan (hold) */
+  beatHoldAt?: number;
+  /** Durasi jeda dramatis (detik) */
+  beatHoldDur?: number;
+  /** Rentang ekspresi: buildUp -> peak -> resolve */
+  exprArc?: { buildUp: CartoonExpr; peak: CartoonExpr; resolve: CartoonExpr };
+  /** Pose arc utama */
+  poseArc?: { buildUp: CartoonPose; peak: CartoonPose; resolve: CartoonPose };
+  /** Seed prosedural panggung (menentukan layout prop, motif dinding, dsb) */
+  setSeed?: number;
+  /** Variasi tata panggung (menghasilkan silhouette/layout berbeda) */
+  setVariation?: 'classic' | 'layered-depth' | 'widescreen-bars' | 'round-vignette' | 'split-frame' | 'skewed-horizon';
+  /** Pergeseran warna pencahayaan (0..1) untuk menggeser hue accent */
+  lightShift?: number;
+  /** Tempo SFX per-shot dalam multiplier */
+  sfxTempo?: number;
+  /** Catatan alasan AI memilih koreografi ini */
+  rationale?: string;
+}
+
 export interface CartoonShot {
   id: string;
   index: number;
@@ -169,6 +225,8 @@ export interface CartoonShot {
   aiArtworkSvg?: string;
   aiArtworkEngine?: string;
   aiArtworkMode?: 'backdrop' | 'full';
+  /** Rencana koreografi & panggung yang dirancang AI khusus untuk adegan ini */
+  choreography?: CartoonChoreographySpec;
 }
 
 export interface CartoonStoryboard {
