@@ -92,6 +92,54 @@ export interface ModelConfidence {
   drivers: string[];
 }
 
+/**
+ * Penyesuaian lambda (rata-rata gol yang diharapkan) untuk masing-masing tim
+ * yang dihasilkan oleh lapisan ensemble lanjutan. Nilai 1.0 = tanpa perubahan.
+ */
+export interface EnsembleAdjustment {
+  /** Rasio xG/gol (xG blend) untuk home & away */
+  xgBlendHome: number;
+  xgBlendAway: number;
+  /** Rasio form (5 laga terakhir berbobot) */
+  formHome: number;
+  formAway: number;
+  /** Rasio kekuatan skuad (cedera, rotasi, kelelahan) */
+  squadHome: number;
+  squadAway: number;
+  /** Rasio konteks laga (derby, cuaca, tempat netral) */
+  contextHome: number;
+  contextAway: number;
+  /** Rasio H2H historis (menang tandang, dsb.) */
+  h2hHome: number;
+  h2hAway: number;
+  /** Total multiplier akhir yang diterapkan ke lambda dasar */
+  totalHome: number;
+  totalAway: number;
+}
+
+/**
+ * Item tambahan pasar lanjutan (Correct Score, Handicap Eropa, HT O/U, dll.)
+ * yang dihasilkan oleh mesin analitik sepak bola.
+ */
+export interface AdvancedMarketOption {
+  /** Kunci unik (mis. `CS_2_1`, `EH_-1_5`, `HT_O_1_5`). */
+  key: string;
+  /** Kelompok pasar. */
+  group:
+    | 'Correct Score'
+    | 'European Handicap'
+    | 'HT O/U'
+    | 'Corners'
+    | 'Cards'
+    | 'Total Goals Band';
+  /** Label siap tampil. */
+  label: string;
+  /** Probabilitas model (0..1). */
+  prob: number;
+  /** Fair odds (1 / prob) yang sudah dibulatkan wajar. */
+  fairOdds: number;
+}
+
 export interface EnsemblePrediction {
   pHome: number;
   pDraw: number;
