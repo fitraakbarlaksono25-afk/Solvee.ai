@@ -837,7 +837,15 @@ export type DrawingToolId =
   | 'long_pos'
   | 'short_pos'
   | 'brush'
-  | 'text';
+  | 'text'
+  | 'xabcd'
+  | 'elliott'
+  | 'gann_fan'
+  | 'fib_channel'
+  | 'anchored_vwap'
+  | 'info_line'
+  | 'cyclic_lines'
+  | 'note_pin';
 
 export interface ChartAnchorPoint {
   time: number;
