@@ -3314,7 +3314,7 @@ function BullScopeWorkspace() {
                 className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 transition-opacity inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>{language === 'en' ? 'Back to Previous Page' : 'Kembali ke Halaman Sebelumnya'}</span>
+                <span>{language === 'en' ? 'Back' : 'Kembali'}</span>
               </button>
             ) : !user ? (
               <div className="flex items-center gap-2 shrink-0">
@@ -3801,7 +3801,7 @@ function BullScopeWorkspace() {
                   }}
                   className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                 >
-                  Kembali ke Halaman Sebelumnya
+                  Kembali
                 </button>
               </div>
             </section>
