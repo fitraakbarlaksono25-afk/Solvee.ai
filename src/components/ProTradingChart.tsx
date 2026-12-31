@@ -240,6 +240,17 @@ const DRAWING_TOOLS: Array<{
   { id: 'price_range', label: 'Price Range Vertikal', hint: 'Klik 2 harga untuk ukur delta nominal & % bersih', icon: SlidersHorizontal },
   { id: 'brush', label: 'Kuas Bebas', hint: 'Tahan dan geser untuk menggambar bebas', icon: Brush },
   { id: 'text', label: 'Catatan Teks', hint: 'Klik pada grafik untuk menambahkan catatan', icon: Type },
+  { id: 'info_line', label: 'Info Line', hint: 'Klik 2 titik: tampilkan Δharga, Δ%, Δbar & Δwaktu ala TradingView', icon: Ruler },
+  { id: 'fib_fan', label: 'Fibonacci Fan', hint: 'Klik Swing High lalu Swing Low: proyeksi fan rasio 0.236–0.786', icon: GitBranch },
+  { id: 'fib_arcs', label: 'Fibonacci Arcs', hint: 'Klik 2 titik untuk busur konsentris Fibonacci', icon: Circle },
+  { id: 'fib_channel', label: 'Fibonacci Channel', hint: 'Klik 3 titik: kanal paralel dengan level rasio Fib', icon: Columns2 },
+  { id: 'xabcd', label: 'Harmonic XABCD', hint: 'Klik 5 titik X-A-B-C-D untuk memetakan pola harmonik', icon: GitCommitHorizontal },
+  { id: 'elliott_impulse', label: 'Elliott Impulse (1-5)', hint: 'Klik 6 titik untuk melabeli gelombang impuls 0-1-2-3-4-5', icon: TrendingUp },
+  { id: 'elliott_correction', label: 'Elliott Correction (ABC)', hint: 'Klik 4 titik untuk melabeli koreksi A-B-C', icon: TrendingDown },
+  { id: 'time_cycles', label: 'Time Cycles / Cyclic Lines', hint: 'Klik 1 titik awal lalu beberapa titik: garis waktu siklikal & zona Fibonacci waktu', icon: Clock },
+  { id: 'smc_ob', label: 'SMC Order Block & Breaker', hint: 'Klik 2 titik membentuk zona OB; garis breaker di tengah', icon: Square },
+  { id: 'anchored_vwap', label: 'Anchored VWAP', hint: 'Klik 1 titik anchor: VWAP & deviasi σ dari titik tersebut', icon: Activity },
+  { id: 'pivot_rays', label: 'Pivot Point Rays', hint: 'Klik 1 titik pivot: sinar level R2/R1/P/S1/S2 proyeksi', icon: Sparkles },
 ];
 
 const PREFS_STORAGE_KEY = 'bullscope_tv_prefs_v1';
