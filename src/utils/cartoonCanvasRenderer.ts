@@ -12,6 +12,14 @@ import type {
   CartoonSubtitleStyle,
 } from '../types/cartoonShort';
 import { sanitizeOpuscarSvg, svgMarkupToDataUrl } from './opuscarSvgSanitizer';
+import {
+  evalExprArc,
+  evalHandheld,
+  evalHeroStaging,
+  evalPoseArc,
+  isBeatHold,
+  resolveChoreography,
+} from './cartoonChoreography';
 
 /**
  * Renderer Animasi Kartun 9:16 bergaya cartoon-audio-short + Ref-1:
@@ -225,13 +233,45 @@ function drawRoundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w:
   ctx.closePath();
 }
 
-function drawSkyAndBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number, light: LightPalette, tSec: number, setting: CartoonSetting) {
+function drawSkyAndBackdrop(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  light: LightPalette,
+  tSec: number,
+  setting: CartoonSetting,
+  setSeed = 0,
+  setVariation: string = 'classic',
+) {
   const g = ctx.createLinearGradient(0, 0, 0, h * 0.72);
   g.addColorStop(0, light.skyTop);
   g.addColorStop(0.55, light.skyMid);
   g.addColorStop(1, light.skyBot);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
+
+  // Variasi tata panggung: bingkai layar lebar (letterbox putih atas-bawah)
+  if (setVariation === 'widescreen-bars') {
+    ctx.fillStyle = '#0b0710';
+    ctx.fillRect(0, 0, w, h * 0.06);
+    ctx.fillRect(0, h * 0.94, w, h * 0.06);
+  }
+  // Variasi: horizon miring (skewed) untuk nuansa handheld/dutch
+  if (setVariation === 'skewed-horizon') {
+    ctx.save();
+    ctx.translate(w / 2, h * 0.5);
+    ctx.rotate((setSeed % 7 - 3) * 0.008);
+    ctx.translate(-w / 2, -h * 0.5);
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0, h * 0.5, w, h);
+    ctx.restore();
+  }
+  // Variasi: split-frame (dinding kiri/kanan gelap menciptakan kolom komposisi)
+  if (setVariation === 'split-frame') {
+    ctx.fillStyle = 'rgba(12,8,18,0.22)';
+    ctx.fillRect(0, 0, w * 0.14, h);
+    ctx.fillRect(w * 0.86, 0, w * 0.14, h);
+  }
 
   // Matahari / Bulan dengan pendar lembut
   const sx = w * light.sunX;
@@ -297,13 +337,44 @@ function drawWorldSetting(
   tSec: number,
   localP: number,
   narrationText = '',
+  setSeed = 0,
+  setVariation: string = 'classic',
 ) {
   const inkW = Math.max(2.5, w * 0.0042);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  const groundY = h * 0.68;
+  // Geser horizon sedikit sesuai seed & variasi panggung
+  const horizonBias = ((setSeed % 100) / 100 - 0.5) * 0.04;
+  const groundY = h * (0.68 + horizonBias);
   const narLower = narrationText.toLowerCase();
+
+  // Variasi: layered-depth menambah lapisan silhouette di belakang untuk kedalaman
+  if (setVariation === 'layered-depth') {
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,12,28,0.28)';
+    ctx.beginPath();
+    ctx.moveTo(0, groundY);
+    for (let i = 0; i <= 12; i += 1) {
+      const px = (i / 12) * w;
+      const py = groundY - (Math.sin((i + setSeed * 0.01) * 0.9) * 0.5 + 0.5) * h * 0.14;
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(w, groundY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  // Variasi: round-vignette memberi bingkai oval sinematik
+  if (setVariation === 'round-vignette') {
+    ctx.save();
+    const vg = ctx.createRadialGradient(w / 2, h * 0.5, w * 0.15, w / 2, h * 0.5, w * 0.78);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
 
   if (setting === 'palace-hall') {
     // Dinding batu istana bergaris tinta hitam
@@ -2217,18 +2288,63 @@ export function renderCartoonFrame(
     zoom = 1.02 + ease * 0.04;
   }
 
+  // === Koreografi AI: rig kamera multi-layer + staging ===
+  const choreo = resolveChoreography(shot, board.title);
+  const hh = evalHandheld(choreo, clampedT, w, h);
+  // Rig kamera menentukan profil gerak yang berbeda antar adegan
+  switch (choreo.cameraRig) {
+    case 'handheld':
+      panX += hh.x;
+      panY += hh.y;
+      rot += hh.roll * 0.6;
+      break;
+    case 'whip-pan':
+      panX += Math.sin(ease * Math.PI) * w * 0.08 * (choreo.panBias || 0.3);
+      break;
+    case 'snap-zoom':
+      zoom *= 1 + Math.pow(ease, 3) * 0.14;
+      break;
+    case 'dutch-drift':
+      rot += (hh.roll || 0.06) * Math.sin(ease * Math.PI);
+      break;
+    case 'orbit':
+      panX += Math.cos(ease * Math.PI * 1.2) * w * 0.03 * (choreo.panBias || 0.3);
+      rot += hh.roll * 0.3;
+      break;
+    case 'crane':
+      panY -= ease * h * 0.05;
+      zoom *= 1 + ease * 0.04;
+      break;
+    case 'dolly':
+    default:
+      // Dolly halus mengikuti dollyFrom -> dollyTo
+      zoom *= (choreo.dollyFrom ?? 1) + ((choreo.dollyTo ?? 1) - (choreo.dollyFrom ?? 1)) * ease;
+      break;
+  }
+  // Handheld sisa tetap ada walau rig bukan handheld (getaran kecil sinematik)
+  if (choreo.cameraRig !== 'handheld') {
+    panX += hh.x * 0.35;
+    panY += hh.y * 0.35;
+  }
+
   ctx.translate(w / 2 + panX, h / 2 + panY);
   ctx.rotate(rot);
   ctx.scale(zoom, zoom);
   ctx.translate(-w / 2, -h / 2);
+
+  // === Rencana koreografi & panggung per-adegan yang dirancang AI ===
+  const choreo = resolveChoreography(shot, board.title);
+  const beatHold = isBeatHold(choreo, localP * shot.durationSec);
+  const staging = evalHeroStaging(choreo);
 
   const drewAiArtwork = shot.aiArtworkSvg
     ? drawAiCartoonSceneLayers(ctx, w, h, shot.aiArtworkSvg, localP, clampedT)
     : false;
 
   if (!drewAiArtwork) {
-    drawSkyAndBackdrop(ctx, w, h, light, clampedT, shot.setting);
-    drawWorldSetting(ctx, w, h, shot.setting, light, clampedT, localP, `${shot.title} ${shot.narration}`);
+    // Panggung dirancang dengan variasi seed & tipe — bukan template seragam
+    drawSkyAndBackdrop(ctx, w, h, light, clampedT, shot.setting, choreo.setSeed || 0, choreo.setVariation || 'classic');
+    drawWorldSetting(ctx, w, h, shot.setting, light, clampedT, localP, `${shot.title} ${shot.narration}`, choreo.setSeed || 0, choreo.setVariation || 'classic');
     drawKeyProp(ctx, w, h, shot, clampedT);
   }
 
@@ -2241,20 +2357,43 @@ export function renderCartoonFrame(
         : shot.shotSize === 'wide' || shot.shotSize === 'payoff-wide'
           ? 0.28
           : 0.36;
-    const mouthOpen = computeSpeechMouthOpen(shot.narration, localP, clampedT);
+    const mouthOpen = beatHold ? 0 : computeSpeechMouthOpen(shot.narration, localP, clampedT);
     const activeSpeakerId =
       shot.actors.length >= 2 && localP > 0.56
         ? shot.actors[1].id
         : shot.actors[0]?.id;
+    const heroId = sortedActors[sortedActors.length - 1]?.id;
+    const secondId = sortedActors.length >= 2 ? sortedActors[sortedActors.length - 2]?.id : undefined;
     for (const actor of sortedActors) {
       const depthScale = 1.08 - actor.depth * 0.42;
-      const ax = w * (0.5 + actor.x * 0.62);
-      const soleY = h * (0.86 - actor.depth * 0.17);
-      const isSpeaking = Boolean(shot.narration.trim()) && actor.id === activeSpeakerId;
+      // Staging AI menggeser posisi aktor utama & pendamping
+      const isHero = actor.id === heroId;
+      const isSecond = actor.id === secondId;
+      const stagedX = isHero
+        ? staging.heroX
+        : isSecond
+          ? staging.secondX
+          : actor.x;
+      const stagedDepth = isHero ? staging.heroDepth : actor.depth;
+      const ax = w * (0.5 + stagedX * 0.62);
+      const soleY = h * (0.86 - stagedDepth * 0.17);
+      const isSpeaking = Boolean(shot.narration.trim()) && actor.id === activeSpeakerId && !beatHold;
       const isListener = Boolean(shot.narration.trim()) && actor.id !== activeSpeakerId;
+      // Mimik & pose berjenjang sesuai exprArc/poseArc per-adegan
+      const stagedExpr = evalExprArc(choreo, localP, actor.expr);
+      const stagedPose = evalPoseArc(choreo, localP, actor.pose);
+      const stagedFacing: -1 | 0 | 1 = isHero && staging.heroFacing !== 0 ? staging.heroFacing : actor.facing ?? 0;
+      const stagedActor: CartoonActorSpec = {
+        ...actor,
+        x: stagedX,
+        depth: stagedDepth,
+        expr: stagedExpr,
+        pose: stagedPose,
+        facing: stagedFacing,
+      };
       drawBeanHeadActor(
         ctx,
-        actor,
+        stagedActor,
         ax,
         soleY,
         h * sizeMult * depthScale,
