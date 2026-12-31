@@ -25,6 +25,26 @@ export interface MatchAnalysisInput {
   awaySquadPct: number;
   dixonColesRho: number;
   odds: MatchMarketOdds;
+
+  // ---- FIELD LANJUTAN (opsional, backward-compatible) ----
+  /** xG per 90 home/away untuk kalibrasi intensitas serangan */
+  homeXgForPer90?: number;
+  homeXgAgainstPer90?: number;
+  awayXgForPer90?: number;
+  awayXgAgainstPer90?: number;
+  /** Form 5 laga terakhir dengan bobot menurun (terbaru paling berbobot) */
+  homeForm?: TeamFormEntry[];
+  awayForm?: TeamFormEntry[];
+  /** Rekor head-to-head */
+  headToHead?: HeadToHeadRecord;
+  /** Konteks skuad lanjutan (absensi, rotasi, kelelahan) */
+  homeSquad?: SquadContext;
+  awaySquad?: SquadContext;
+  /** Konteks laga: kepentingan, cuaca, derby, dll */
+  matchContext?: MatchContextInput;
+  /** Statistik tim lanjutan */
+  homeAdvanced?: TeamAdvancedStats;
+  awayAdvanced?: TeamAdvancedStats;
 }
 
 export interface ScoreCell {
