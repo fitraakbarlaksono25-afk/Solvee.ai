@@ -63,6 +63,7 @@ import type {
 import { scheduleCartoonSoundtrack, type CartoonAudioHandle } from '../utils/cartoonAudioEngine';
 import {
   alignShotToNarration,
+  buildAdvancedLayer,
   computeActiveSubtitleChunk,
   drawCartoonSubtitleOverlay,
   generateCartoonSrt,
