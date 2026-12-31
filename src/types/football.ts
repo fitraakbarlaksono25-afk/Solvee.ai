@@ -127,3 +127,46 @@ export interface RecommendationSummary {
   stakingNote: string;
   confidence: ModelConfidence;
 }
+
+export interface EnsembleCalibration {
+  /** Bobot akhir tiap sinyal setelah kalibrasi adaptif (0..1, total = 1) */
+  weights: {
+    poisson: number;
+    xgBlend: number;
+    form: number;
+    headToHead: number;
+  };
+  /** Prediksi lambda setelah blending xG dan form */
+  lambdaHomeCalibrated: number;
+  lambdaAwayCalibrated: number;
+  /** Delta absolut lambda sebelum vs sesudah kalibrasi */
+  lambdaHomeDeltaPct: number;
+  lambdaAwayDeltaPct: number;
+  /** Apakah sinyal xG / H2H / form dipakai */
+  usedXg: boolean;
+  usedForm: boolean;
+  usedHeadToHead: boolean;
+  notes: string[];
+}
+
+export interface AdvancedMarketOption {
+  key: string;
+  group:
+    | 'Correct Score'
+    | 'European Handicap'
+    | 'HT O/U'
+    | 'Corners'
+    | 'Cards'
+    | 'Total Goals Band';
+  label: string;
+  prob: number; // 0..1
+  fairOdds: number;
+}
+
+export interface AdvancedAnalyticsLayer {
+  ensemble: EnsembleCalibration;
+  modelConfidence: ModelConfidence;
+  extendedMarkets: AdvancedMarketOption[];
+  recommendation: RecommendationSummary;
+  calibrationNotes: string[];
+}
