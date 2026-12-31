@@ -454,27 +454,6 @@ export function analyzeFootballMatch(input: MatchAnalysisInput): MatchAnalysisRe
 
   const marketOptions = [...g1x2.options, ...gOu25.options, ...gBtts.options];
 
-  // ============================================================
-  // LAPISAN LANJUTAN: kalibrasi ensemble, extended markets, dll.
-  // ============================================================
-  const advanced = buildAdvancedLayer(input, {
-    lambdaHome,
-    lambdaAway,
-    pHome,
-    pDraw,
-    pAway,
-    pBttsYes,
-    pBttsNo,
-    matrix,
-    topScores,
-    margin1x2Pct: g1x2.marginPct,
-    marginOu25Pct: gOu25.marginPct,
-    marginBttsPct: gBtts.marginPct,
-    overUnderLines,
-    marketOptions,
-    bestValueOption,
-  });
-
   const doubleChance = [
     { key: '1X', label: '1X (Kandang/Seri)', prob: pHome + pDraw, fairOdds: safeFairOdds(pHome + pDraw) },
     { key: '12', label: '12 (Bukan Seri)', prob: pHome + pAway, fairOdds: safeFairOdds(pHome + pAway) },
@@ -518,6 +497,29 @@ export function analyzeFootballMatch(input: MatchAnalysisInput): MatchAnalysisRe
       : 'Tidak ada opsi dengan EV positif terhadap odds pasar saat ini — artinya pasar sudah memperhitungkan peluang atau margin bandar menutup keunggulan model.',
   ];
 
+  // ============================================================
+  // LAPISAN LANJUTAN: kalibrasi ensemble, extended markets,
+  // confidence scoring & rekomendasi otomatis.
+  // ============================================================
+  const advanced = buildAdvancedLayer(input, {
+    lambdaHome,
+    lambdaAway,
+    pHome,
+    pDraw,
+    pAway,
+    pBttsYes,
+    pBttsNo,
+    matrix,
+    topScores,
+    overUnderLines,
+    marketOptions,
+    bestValueOption,
+    bulletNotes,
+    margin1x2Pct: g1x2.marginPct,
+    marginOu25Pct: gOu25.marginPct,
+    marginBttsPct: gBtts.marginPct,
+  });
+
   return {
     lambdaHome,
     lambdaAway,
@@ -540,13 +542,413 @@ export function analyzeFootballMatch(input: MatchAnalysisInput): MatchAnalysisRe
     marketOptions,
     doubleChance,
     drawNoBet,
+    ensemble: advanced.ensemble,
+    modelConfidence: advanced.modelConfidence,
+    extendedMarkets: advanced.extendedMarkets,
+    recommendation: advanced.recommendation,
+    calibrationNotes: advanced.calibrationNotes,
     summary: {
       leanLabel,
       leanConfidence,
       tempoLabel,
       bestValueOption,
-      bulletNotes,
+      bulletNotes: [...bulletNotes, ...advanced.calibrationNotes],
     },
+  };
+}
+
+interface AdvancedLayerInputs {
+  lambdaHome: number;
+  lambdaAway: number;
+  pHome: number;
+  pDraw: number;
+  pAway: number;
+  pBttsYes: number;
+  pBttsNo: number;
+  matrix: number[][];
+  topScores: ScoreCell[];
+  overUnderLines: Array<{
+    line: number;
+    overProb: number;
+    underProb: number;
+    overFairOdds: number;
+    underFairOdds: number;
+  }>;
+  marketOptions: MarketOptionAnalysis[];
+  bestValueOption: MarketOptionAnalysis | null;
+  bulletNotes: string[];
+  margin1x2Pct: number;
+  marginOu25Pct: number;
+  marginBttsPct: number;
+}
+
+/**
+ * Bangun lapisan analitik lanjutan: kalibrasi ensemble, pasar tambahan,
+ * skor keyakinan model, dan rekomendasi terstruktur.
+ */
+function buildAdvancedLayer(
+  input: MatchAnalysisInput,
+  ctx: AdvancedLayerInputs,
+): AdvancedAnalyticsLayer {
+  const notes: string[] = [];
+
+  // ------------------------------------------------------------
+  // 1) KALIBRASI ENSEMBLE (Poisson + xG + Form + H2H bila tersedia)
+  // ------------------------------------------------------------
+  const ext = input as MatchAnalysisInput & {
+    homeXgForPer90?: number;
+    homeXgAgainstPer90?: number;
+    awayXgForPer90?: number;
+    awayXgAgainstPer90?: number;
+    homeForm?: number;
+    awayForm?: number;
+    headToHeadHomeWinRate?: number;
+    headToHeadAwayWinRate?: number;
+    headToHeadDrawRate?: number;
+  };
+
+  const hasXg =
+    typeof ext.homeXgForPer90 === 'number' &&
+    typeof ext.awayXgForPer90 === 'number' &&
+    ext.homeXgForPer90 > 0 &&
+    ext.awayXgForPer90 > 0;
+
+  const formHome = typeof ext.homeForm === 'number' ? clamp(ext.homeForm, -1, 1) : 0;
+  const formAway = typeof ext.awayForm === 'number' ? clamp(ext.awayForm, -1, 1) : 0;
+  const hasForm = formHome !== 0 || formAway !== 0;
+
+  const h2hHomeRate = typeof ext.headToHeadHomeWinRate === 'number' ? ext.headToHeadHomeWinRate : null;
+  const h2hAwayRate = typeof ext.headToHeadAwayWinRate === 'number' ? ext.headToHeadAwayWinRate : null;
+  const hasH2H = h2hHomeRate !== null && h2hAwayRate !== null;
+
+  // Bobot awal
+  let wPoisson = 0.55;
+  let wXg = 0;
+  let wForm = 0;
+  let wH2H = 0;
+
+  if (hasXg) {
+    wPoisson -= 0.15;
+    wXg = 0.15;
+  }
+  if (hasForm) {
+    wPoisson -= 0.1;
+    wForm = 0.1;
+  }
+  if (hasH2H) {
+    wPoisson -= 0.05;
+    wH2H = 0.05;
+  }
+
+  // Normalisasi agar total = 1
+  const wSum = Math.max(1e-6, wPoisson + wXg + wForm + wH2H);
+  wPoisson /= wSum;
+  wXg /= wSum;
+  wForm /= wSum;
+  wH2H /= wSum;
+
+  let lambdaHomeAdj = ctx.lambdaHome;
+  let lambdaAwayAdj = ctx.lambdaAway;
+
+  if (hasXg) {
+    const xgHome = clamp(ext.homeXgForPer90 as number, 0.1, 5);
+    const xgAway = clamp(ext.awayXgForPer90 as number, 0.1, 5);
+    lambdaHomeAdj = lambdaHomeAdj * (1 - wXg) + xgHome * wXg * (lambdaHomeAdj / Math.max(0.1, ctx.lambdaHome));
+    lambdaAwayAdj = lambdaAwayAdj * (1 - wXg) + xgAway * wXg * (lambdaAwayAdj / Math.max(0.1, ctx.lambdaAway));
+  }
+
+  if (hasForm) {
+    const homeMod = clamp(1 + formHome * 0.08, 0.85, 1.15);
+    const awayMod = clamp(1 + formAway * 0.08, 0.85, 1.15);
+    lambdaHomeAdj *= 1 + (homeMod - 1) * (wForm * 10);
+    lambdaAwayAdj *= 1 + (awayMod - 1) * (wForm * 10);
+  }
+
+  if (hasH2H) {
+    const h2hHomeEdge = clamp((h2hHomeRate as number) - 0.4, -0.4, 0.4);
+    const h2hAwayEdge = clamp((h2hAwayRate as number) - 0.3, -0.4, 0.4);
+    lambdaHomeAdj *= 1 + h2hHomeEdge * (wH2H * 5);
+    lambdaAwayAdj *= 1 + h2hAwayEdge * (wH2H * 5);
+  }
+
+  lambdaHomeAdj = clamp(lambdaHomeAdj, 0.2, 4.8);
+  lambdaAwayAdj = clamp(lambdaAwayAdj, 0.2, 4.8);
+
+  const lambdaHomeDeltaPct = ((lambdaHomeAdj - ctx.lambdaHome) / Math.max(0.1, ctx.lambdaHome)) * 100;
+  const lambdaAwayDeltaPct = ((lambdaAwayAdj - ctx.lambdaAway) / Math.max(0.1, ctx.lambdaAway)) * 100;
+
+  if (hasXg) notes.push('Kalibrasi xG: lambda diselaraskan dengan rata-rata xG per 90.');
+  if (hasForm) notes.push('Kalibrasi form: tren 5 laga terakhir menggeser lambda ±8% maksimum.');
+  if (hasH2H) notes.push('Kalibrasi H2H: rekam jejak head-to-head menggeser lambda secara halus.');
+  if (!hasXg && !hasForm && !hasH2H) {
+    notes.push('Kalibrasi ensemble memakai Poisson murni karena sinyal xG/form/H2H tidak tersedia.');
+  }
+
+  const ensemble: EnsembleCalibration = {
+    weights: { poisson: wPoisson, xgBlend: wXg, form: wForm, headToHead: wH2H },
+    lambdaHomeCalibrated: lambdaHomeAdj,
+    lambdaAwayCalibrated: lambdaAwayAdj,
+    lambdaHomeDeltaPct,
+    lambdaAwayDeltaPct,
+    usedXg: hasXg,
+    usedForm: hasForm,
+    usedHeadToHead: hasH2H,
+    notes,
+  };
+
+  // ------------------------------------------------------------
+  // 2) MODEL CONFIDENCE (0..100)
+  // ------------------------------------------------------------
+  const max1x2 = Math.max(ctx.pHome, ctx.pDraw, ctx.pAway);
+  const spread = max1x2 - Math.min(ctx.pHome, ctx.pDraw, ctx.pAway); // 0..~0.9
+  const signalDiversity = (hasXg ? 1 : 0) + (hasForm ? 1 : 0) + (hasH2H ? 1 : 0);
+  const marketCleanliness = clamp(1 - (ctx.margin1x2Pct + ctx.marginOu25Pct + ctx.marginBttsPct) / 300, 0, 1);
+
+  const confScore = clamp(
+    Math.round(
+      35 +
+        spread * 55 +
+        signalDiversity * 6 +
+        marketCleanliness * 20 -
+        (Math.abs(lambdaHomeDeltaPct) + Math.abs(lambdaAwayDeltaPct)) * 0.2,
+    ),
+    5,
+    98,
+  );
+
+  const confLabel: ModelConfidence['label'] =
+    confScore >= 82 ? 'Sangat Tinggi' : confScore >= 65 ? 'Tinggi' : confScore >= 45 ? 'Sedang' : 'Rendah';
+
+  const confDrivers: string[] = [];
+  if (spread >= 0.25) confDrivers.push(`Selisih probabilitas 1X2 lebar (${(spread * 100).toFixed(1)} pp).`);
+  else confDrivers.push(`Selisih probabilitas 1X2 sempit (${(spread * 100).toFixed(1)} pp) — rawan hasil tak terduga.`);
+  if (hasXg) confDrivers.push('Sinyal xG tersedia memperkuat konvergensi model.');
+  if (hasForm) confDrivers.push('Form terkini dipakai untuk menggeser lambda secara adaptif.');
+  if (hasH2H) confDrivers.push('Head-to-head historis dikalibrasi ke ensemble.');
+  if (marketCleanliness >= 0.7) confDrivers.push('Overround pasar relatif tipis (buku tajam).');
+  else confDrivers.push('Overround pasar cukup tebal — model harus mengalahkan margin lebih besar.');
+
+  const modelConfidence: ModelConfidence = {
+    score: confScore,
+    label: confLabel,
+    drivers: confDrivers,
+  };
+
+  // ------------------------------------------------------------
+  // 3) EXTENDED MARKETS
+  // ------------------------------------------------------------
+  const extendedMarkets: AdvancedMarketOption[] = [];
+  const pushMkt = (opt: AdvancedMarketOption) => {
+    if (opt.prob > 1e-5) extendedMarkets.push(opt);
+  };
+
+  // Correct Score (top 6 dari ctx.topScores)
+  for (const sc of ctx.topScores.slice(0, 6)) {
+    pushMkt({
+      key: `CS_${sc.home}_${sc.away}`,
+      group: 'Correct Score',
+      label: `Skor ${sc.home}–${sc.away}`,
+      prob: sc.prob,
+      fairOdds: safeFairOdds(sc.prob),
+    });
+  }
+
+  // European Handicap (Home -1, 0, +1 dengan push dikonversi ke 1X2 efektif)
+  const ehLines: Array<{ line: number; label: string }> = [
+    { line: -1, label: 'Home -1' },
+    { line: 0, label: 'Home 0 (EH)' },
+    { line: 1, label: 'Home +1' },
+  ];
+  for (const eh of ehLines) {
+    let pH = 0;
+    let pD = 0;
+    let pA = 0;
+    const N = ctx.matrix.length;
+    for (let i = 0; i < N; i += 1) {
+      for (let j = 0; j < N; j += 1) {
+        const diff = i + eh.line - j;
+        const p = ctx.matrix[i][j];
+        if (diff > 0) pH += p;
+        else if (diff === 0) pD += p;
+        else pA += p;
+      }
+    }
+    const tot = Math.max(1e-6, pH + pD + pA);
+    pushMkt({
+      key: `EH_${eh.line}_H`,
+      group: 'European Handicap',
+      label: `${eh.label} Menang`,
+      prob: pH / tot,
+      fairOdds: safeFairOdds(pH / tot),
+    });
+    pushMkt({
+      key: `EH_${eh.line}_D`,
+      group: 'European Handicap',
+      label: `${eh.label} Seri`,
+      prob: pD / tot,
+      fairOdds: safeFairOdds(pD / tot),
+    });
+    pushMkt({
+      key: `EH_${eh.line}_A`,
+      group: 'European Handicap',
+      label: `${eh.label} Kalah`,
+      prob: pA / tot,
+      fairOdds: safeFairOdds(pA / tot),
+    });
+  }
+
+  // HT O/U (asumsi 45% gol total terjadi di babak pertama)
+  const htShare = 0.45;
+  const lambdaHomeHT = ctx.lambdaHome * htShare;
+  const lambdaAwayHT = ctx.lambdaAway * htShare;
+  const htOU = [0.5, 1.5].map((line) => {
+    let over = 0;
+    for (let i = 0; i <= 4; i += 1) {
+      for (let j = 0; j <= 4; j += 1) {
+        const p = poissonPmf(lambdaHomeHT, i) * poissonPmf(lambdaAwayHT, j);
+        if (i + j > line) over += p;
+      }
+    }
+    return { line, over: clamp(over, 0, 0.999) };
+  });
+  for (const ht of htOU) {
+    pushMkt({
+      key: `HT_O_${ht.line}`,
+      group: 'HT O/U',
+      label: `HT Over ${ht.line}`,
+      prob: ht.over,
+      fairOdds: safeFairOdds(ht.over),
+    });
+    pushMkt({
+      key: `HT_U_${ht.line}`,
+      group: 'HT O/U',
+      label: `HT Under ${ht.line}`,
+      prob: 1 - ht.over,
+      fairOdds: safeFairOdds(1 - ht.over),
+    });
+  }
+
+  // Corners (estimasi Poisson: 10.5 rata-rata, turun 5% jika tempo rendah)
+  const tempoFactor = clamp(0.9 + (ctx.lambdaHome + ctx.lambdaAway) * 0.03, 0.85, 1.15);
+  const cornersMean = 10.5 * tempoFactor;
+  for (const line of [8.5, 9.5, 10.5, 11.5]) {
+    let over = 0;
+    for (let k = Math.floor(line) + 1; k <= 25; k += 1) {
+      over += poissonPmf(cornersMean, k);
+    }
+    over = clamp(over, 0.02, 0.98);
+    pushMkt({
+      key: `C_O_${line}`,
+      group: 'Corners',
+      label: `Total Corner Over ${line}`,
+      prob: over,
+      fairOdds: safeFairOdds(over),
+    });
+  }
+
+  // Cards (rata-rata 4.2 kartu, naik jika tempo tinggi)
+  const cardsMean = 4.2 * tempoFactor;
+  for (const line of [2.5, 3.5, 4.5, 5.5]) {
+    let over = 0;
+    for (let k = Math.floor(line) + 1; k <= 15; k += 1) {
+      over += poissonPmf(cardsMean, k);
+    }
+    over = clamp(over, 0.02, 0.98);
+    pushMkt({
+      key: `K_O_${line}`,
+      group: 'Cards',
+      label: `Total Kartu Over ${line}`,
+      prob: over,
+      fairOdds: safeFairOdds(over),
+    });
+  }
+
+  // Total Goals Band (0-1, 2-3, 4+)
+  let g01 = 0;
+  let g23 = 0;
+  let g4plus = 0;
+  const N = ctx.matrix.length;
+  for (let i = 0; i < N; i += 1) {
+    for (let j = 0; j < N; j += 1) {
+      const total = i + j;
+      const p = ctx.matrix[i][j];
+      if (total <= 1) g01 += p;
+      else if (total <= 3) g23 += p;
+      else g4plus += p;
+    }
+  }
+  pushMkt({
+    key: 'BAND_01',
+    group: 'Total Goals Band',
+    label: 'Total Gol 0–1',
+    prob: g01,
+    fairOdds: safeFairOdds(g01),
+  });
+  pushMkt({
+    key: 'BAND_23',
+    group: 'Total Goals Band',
+    label: 'Total Gol 2–3',
+    prob: g23,
+    fairOdds: safeFairOdds(g23),
+  });
+  pushMkt({
+    key: 'BAND_4PLUS',
+    group: 'Total Goals Band',
+    label: 'Total Gol 4+',
+    prob: g4plus,
+    fairOdds: safeFairOdds(g4plus),
+  });
+
+  // ------------------------------------------------------------
+  // 4) REKOMENDASI
+  // ------------------------------------------------------------
+  const ranked = [...ctx.marketOptions].sort((a, b) => b.evPct - a.evPct);
+  const top = ranked[0] ?? null;
+  const second = ranked[1] ?? null;
+  const avoid = ranked.filter((o) => o.evPct < -3).slice(0, 3).map((o) => o.label);
+
+  const primaryPick = top
+    ? `${top.label} @ ${top.marketOdds.toFixed(2)} (EV ${top.evPct >= 0 ? '+' : ''}${top.evPct.toFixed(1)}%)`
+    : 'Belum ada pick — lengkapi odds pasar untuk melihat rekomendasi.';
+  const alternativePick = second
+    ? `${second.label} @ ${second.marketOdds.toFixed(2)} (EV ${second.evPct >= 0 ? '+' : ''}${second.evPct.toFixed(1)}%)`
+    : 'Tidak ada alternatif dengan data odds saat ini.';
+
+  const headline = top && top.evPct >= 3
+    ? `Value pick: ${top.label}`
+    : top && top.evPct >= -1.5
+    ? `Pasar relatif efisien — pertimbangkan ${top.label}`
+    : 'Tidak ada value yang jelas pada odds saat ini';
+
+  const stakingNote =
+    top && top.evPct >= 3
+      ? `Pertimbangkan Quarter Kelly maksimum ${top.quarterKellyPct.toFixed(2)}% bankroll untuk ${top.label}.`
+      : 'Tahan diri: EV tidak mendukung taruhan agresif pada pasar ini.';
+
+  const recommendation: RecommendationSummary = {
+    headline,
+    primaryPick,
+    alternativePick,
+    avoidPicks: avoid,
+    stakingNote,
+    confidence: modelConfidence,
+  };
+
+  // ------------------------------------------------------------
+  // 5) CATATAN KALIBRASI TAMBAHAN
+  // ------------------------------------------------------------
+  const calibrationNotes: string[] = [
+    `Skor keyakinan model: ${confScore}/100 (${confLabel}).`,
+    `Bobot ensemble — Poisson ${(wPoisson * 100).toFixed(0)}%, xG ${(wXg * 100).toFixed(0)}%, form ${(wForm * 100).toFixed(0)}%, H2H ${(wH2H * 100).toFixed(0)}%.`,
+    `Koreksi lambda setelah kalibrasi: home ${lambdaHomeDeltaPct >= 0 ? '+' : ''}${lambdaHomeDeltaPct.toFixed(1)}%, away ${lambdaAwayDeltaPct >= 0 ? '+' : ''}${lambdaAwayDeltaPct.toFixed(1)}%.`,
+  ];
+
+  return {
+    ensemble,
+    modelConfidence,
+    extendedMarkets,
+    recommendation,
+    calibrationNotes,
   };
 }
 
