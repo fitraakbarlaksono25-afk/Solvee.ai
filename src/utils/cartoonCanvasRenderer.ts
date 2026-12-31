@@ -2423,6 +2423,50 @@ export function renderCartoonContactSheet(board: CartoonStoryboard): string {
   return canvas.toDataURL('image/jpeg', 0.9);
 }
 
+export interface CartoonAdvancedLayer {
+  index: number;
+  title: string;
+  startSec: number;
+  endSec: number;
+  lighting: CartoonLighting;
+  setting: CartoonSetting;
+  camera: string;
+  fx: CartoonFx;
+  sfx: CartoonSfx;
+  isTwist: boolean;
+  hasAiArtwork: boolean;
+  narration: string;
+}
+
+/**
+ * buildAdvancedLayer — membangun deskriptor layer lanjutan per shot untuk pipeline
+ * render & ekspor studio. Menggabungkan metadata adegan (lighting, setting, kamera,
+ * efek, suara) dengan informasi AI artwork sehingga komponen studio dapat mengonsumsi
+ * struktur seragam tanpa mengakses field mentah shot secara langsung.
+ */
+export function buildAdvancedLayer(
+  board: CartoonStoryboard,
+  options: { includeNarration?: boolean; onlyAiArtwork?: boolean } = {},
+): CartoonAdvancedLayer[] {
+  const shots = Array.isArray(board?.shots) ? board.shots : [];
+  return shots
+    .map((shot, index) => ({
+      index,
+      title: shot.title || `Adegan ${index + 1}`,
+      startSec: shot.startSec,
+      endSec: shot.endSec,
+      lighting: shot.lighting,
+      setting: shot.setting,
+      camera: shot.camera,
+      fx: shot.fx,
+      sfx: shot.sfx,
+      isTwist: Boolean(shot.isTwist),
+      hasAiArtwork: Boolean(shot.aiArtworkSvg),
+      narration: options.includeNarration === false ? '' : shot.narration || '',
+    }))
+    .filter((layer) => (options.onlyAiArtwork ? layer.hasAiArtwork : true));
+}
+
 export function renderCartoonThumbnail(
   board: CartoonStoryboard,
   hookOverride?: string,
