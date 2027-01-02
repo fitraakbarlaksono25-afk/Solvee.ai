@@ -100,6 +100,11 @@ interface DemoTradingWorkspaceProps {
     capitalUsd?: number;
     currency?: 'USD' | 'IDR';
     riskPercent?: number;
+    marginMode?: 'isolated' | 'cross';
+    targetRatio?: number;
+    calcMode?: 'auto_tp_from_ratio' | 'manual_tp_sl';
+    feePercent?: number;
+    useRiskAdjustedSizing?: boolean;
     strategyName?: string;
     authorName?: string;
     appliedNonce?: number;
