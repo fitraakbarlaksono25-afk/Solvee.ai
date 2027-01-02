@@ -1,13 +1,24 @@
 import React from 'react';
 import { Play, Trash2 } from 'lucide-react';
 import type { SavedTradePlan, SavedTradeStatus } from '../types/trading';
-import { computeEffectiveTakeProfit, formatMoney, formatPrice } from '../utils/tradeMath';
+import {
+  computeEffectiveTakeProfit,
+  formatMoney,
+  formatPrice,
+  summarizeSavedPlanParams,
+} from '../utils/tradeMath';
 
 interface SavedPlansSectionProps {
   plans: SavedTradePlan[];
   isSignedIn: boolean;
   onSignIn: () => void;
   onLoadPlan: (plan: SavedTradePlan) => void;
+  /**
+   * Eksekusi rencana trade ke workspace/bot.
+   * PENTING: Seluruh parameter (modal, leverage, rasio, risiko, fee, margin mode)
+   * diteruskan apa adanya sehingga eksekusi memakai setelan asli rencana tersimpan,
+   * bukan hanya TP & SL-nya.
+   */
   onExecutePlanInDemo?: (plan: SavedTradePlan) => void;
   onUpdateStatus: (id: string, status: SavedTradeStatus) => void;
   onDeletePlan: (id: string) => void;
