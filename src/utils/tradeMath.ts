@@ -59,6 +59,56 @@ export function isShortTradeParams(params: Pick<TradeParameters, 'side' | 'entry
   return params.takeProfitPrice > 0 && params.entryPrice > 0 && params.takeProfitPrice < params.entryPrice;
 }
 
+export interface PlanExecutionSetup {
+  side: 'LONG' | 'SHORT';
+  entryPrice: number;
+  stopLossPrice: number;
+  takeProfitPrice: number;
+  leverage: number;
+  capital: number;
+  currency: 'USD' | 'IDR';
+  marginMode: 'isolated' | 'cross';
+  riskPercent: number;
+  feePercent: number;
+  targetRatio: number;
+  calcMode: 'manual_tp_sl' | 'auto_tp_from_ratio';
+  useRiskAdjustedSizing: boolean;
+  strategyName?: string;
+  authorName?: string;
+  appliedNonce?: number;
+}
+
+/**
+ * Bangun payload setup lengkap dari rencana trade tersimpan agar seluruh
+ * parameter kalkulator (modal, leverage, margin mode, rasio, risiko, fee,
+ * currency) ikut terbawa saat dieksekusi ke terminal demo/live — bukan hanya TP & SL.
+ */
+export function buildPlanExecutionSetup(
+  params: TradeParameters,
+  extras?: { strategyName?: string; authorName?: string; appliedNonce?: number },
+): PlanExecutionSetup {
+  const tp = computeEffectiveTakeProfit(params);
+  const side: 'LONG' | 'SHORT' = isShortTradeParams(params) ? 'SHORT' : 'LONG';
+  return {
+    side,
+    entryPrice: params.entryPrice,
+    stopLossPrice: params.stopLossPrice,
+    takeProfitPrice: tp,
+    leverage: Math.max(1, Number(params.leverage) || 1),
+    capital: Math.max(0, Number(params.capital) || 0),
+    currency: params.currency,
+    marginMode: params.marginMode,
+    riskPercent: Math.max(0.1, Math.min(100, Number(params.riskPercent) || 2)),
+    feePercent: Math.max(0, Number(params.feePercent) || 0),
+    targetRatio: Math.max(0.1, Number(params.targetRatio) || 2),
+    calcMode: params.calcMode,
+    useRiskAdjustedSizing: params.useRiskAdjustedSizing !== false,
+    strategyName: extras?.strategyName,
+    authorName: extras?.authorName,
+    appliedNonce: extras?.appliedNonce,
+  };
+}
+
 export function computeEffectiveTakeProfit(params: TradeParameters): number {
   const isShort = isShortTradeParams(params);
   if (
