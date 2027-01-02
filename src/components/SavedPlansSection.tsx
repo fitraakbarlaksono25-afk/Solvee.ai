@@ -3,6 +3,24 @@ import { Play, Trash2 } from 'lucide-react';
 import type { SavedTradePlan, SavedTradeStatus } from '../types/trading';
 import { computeEffectiveTakeProfit, formatMoney, formatPrice } from '../utils/tradeMath';
 
+/**
+ * Ringkasan parameter lengkap dari Rencana Trade untuk ditampilkan sebagai tooltip pada
+ * tombol "Eksekusi" — agar trader tahu bahwa modal, leverage, rasio, fee & mode margin
+ * ikut diterapkan ke Terminal Trading saat dieksekusi.
+ */
+function buildExecutionTooltip(plan: SavedTradePlan): string {
+  const { params } = plan;
+  const parts: string[] = [
+    `Modal: ${formatMoney(params.capital, params.currency)}`,
+    `Leverage: ${params.leverage}x`,
+    `Mode Margin: ${params.marginMode === 'isolated' ? 'Isolated' : 'Cross'}`,
+    `Rasio Target: 1 : ${params.targetRatio.toFixed(2)}`,
+    `Fee Bursa: ${params.feePercent}% / sisi`,
+    `Risk-Adjusted Sizing: ${params.useRiskAdjustedSizing ? `Aktif (${params.riskPercent}% modal)` : 'Nonaktif'}`,
+  ];
+  return `Eksekusi ke Terminal dengan parameter lengkap:\n${parts.join('\n')}`;
+}
+
 interface SavedPlansSectionProps {
   plans: SavedTradePlan[];
   isSignedIn: boolean;
