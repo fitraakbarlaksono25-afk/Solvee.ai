@@ -468,8 +468,14 @@ function BullScopeWorkspace() {
       takeProfitPrice?: number;
       leverage?: number;
       capitalUsd?: number;
+      capital?: number;
       currency?: 'USD' | 'IDR';
+      marginMode?: 'isolated' | 'cross';
       riskPercent?: number;
+      feePercent?: number;
+      targetRatio?: number;
+      calcMode?: 'manual_tp_sl' | 'auto_tp_from_ratio';
+      useRiskAdjustedSizing?: boolean;
       strategyName?: string;
       authorName?: string;
       appliedNonce?: number;
