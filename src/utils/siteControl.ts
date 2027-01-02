@@ -177,7 +177,40 @@ export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
   cardRadius: 'rounded',
   uiDensity: 'comfortable',
   sidebarStyle: 'default',
+  baseFontSize: 'md',
 };
+
+export interface FontSizeOption {
+  id: NonNullable<SiteDesignConfig['baseFontSize']>;
+  label: string;
+  desc: string;
+  px: number;
+  sample: string;
+}
+
+export const SITE_FONT_SIZE_OPTIONS: FontSizeOption[] = [
+  { id: 'xs', label: 'Sangat Kecil', desc: 'Padat data', px: 13, sample: '13px' },
+  { id: 'sm', label: 'Kecil', desc: 'Ringkas', px: 14, sample: '14px' },
+  { id: 'md', label: 'Normal', desc: 'Default', px: 16, sample: '16px' },
+  { id: 'lg', label: 'Besar', desc: 'Nyaman dibaca', px: 17.5, sample: '17.5px' },
+  { id: 'xl', label: 'Sangat Besar', desc: 'Presentasi', px: 19, sample: '19px' },
+];
+
+export function resolveBaseFontSizePx(
+  design?: SiteDesignConfig | null,
+): number {
+  const id = design?.baseFontSize || DEFAULT_SITE_DESIGN.baseFontSize || 'md';
+  const found = SITE_FONT_SIZE_OPTIONS.find((o) => o.id === id);
+  return found ? found.px : 16;
+}
+
+export function resolveBaseFontSizeLabel(
+  design?: SiteDesignConfig | null,
+): string {
+  const id = design?.baseFontSize || DEFAULT_SITE_DESIGN.baseFontSize || 'md';
+  const found = SITE_FONT_SIZE_OPTIONS.find((o) => o.id === id);
+  return found ? found.label : 'Normal';
+}
 
 export interface CssPresetItem {
   id: string;
