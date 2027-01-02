@@ -83,6 +83,73 @@ export function computeEffectiveTakeProfit(params: TradeParameters): number {
   return params.takeProfitPrice;
 }
 
+/**
+ * Menyalin SELURUH parameter dari rencana trade tersimpan (modal, leverage, rasio,
+ * margin mode, risiko, fee, dan mode sizing) ke parameter kalkulator/eksekusi saat ini.
+ *
+ * Tujuan: memastikan saat user menekan "Eksekusi" pada Rencana Trade Tersimpan,
+ * bukan hanya TP & SL yang diterapkan, tetapi seluruh konfigurasi manajemen risiko
+ * yang sudah disetel sebelumnya (modal, leverage, R:R, dst) ikut tersalin 1:1.
+ */
+export function applySavedPlanToTradeParams(
+  planParams: TradeParameters,
+  base?: Partial<TradeParameters>,
+): TradeParameters {
+  const safeLeverage = Number.isFinite(planParams.leverage)
+    ? Math.max(1, Math.min(100, Math.round(planParams.leverage)))
+    : 1;
+  const safeRisk = Number.isFinite(planParams.riskPercent)
+    ? Math.max(0.1, Math.min(100, planParams.riskPercent))
+    : 2;
+  const safeRatio = Number.isFinite(planParams.targetRatio)
+    ? Math.max(0.1, planParams.targetRatio)
+    : 2;
+  const safeFee = Number.isFinite(planParams.feePercent)
+    ? Math.max(0, Math.min(5, planParams.feePercent))
+    : 0.05;
+  const safeCapital = Number.isFinite(planParams.capital)
+    ? Math.max(0, planParams.capital)
+    : 0;
+  const effectiveTp = computeEffectiveTakeProfit({
+    ...planParams,
+    leverage: safeLeverage,
+    riskPercent: safeRisk,
+    targetRatio: safeRatio,
+    feePercent: safeFee,
+    capital: safeCapital,
+  });
+
+  return {
+    ...(base || {}),
+    symbol: planParams.symbol,
+    assetName: planParams.assetName,
+    timeframe: planParams.timeframe,
+    currency: planParams.currency,
+    side: planParams.side,
+    capital: safeCapital,
+    leverage: safeLeverage,
+    marginMode: planParams.marginMode,
+    riskPercent: safeRisk,
+    targetRatio: safeRatio,
+    calcMode: planParams.calcMode,
+    entryPrice: planParams.entryPrice,
+    takeProfitPrice: effectiveTp,
+    stopLossPrice: planParams.stopLossPrice,
+    feePercent: safeFee,
+    useRiskAdjustedSizing: Boolean(planParams.useRiskAdjustedSizing),
+  };
+}
+
+/**
+ * Ringkasan singkat parameter rencana (modal, leverage, rasio, risiko) untuk tooltip / log.
+ */
+export function summarizeSavedPlanParams(planParams: TradeParameters): string {
+  const cap = planParams.currency === 'IDR'
+    ? `Rp ${Math.round(planParams.capital).toLocaleString('id-ID')}`
+    : `$${planParams.capital.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  return `${cap} · ${planParams.leverage}x · R:R 1:${planParams.targetRatio} · Risiko ${planParams.riskPercent}%`;
+}
+
 export function computeTradeMetrics(params: TradeParameters): ComputedTradeMetrics {
   const capital = Math.max(0, Number(params.capital) || 0);
   const leverage = Math.max(1, Number(params.leverage) || 1);
