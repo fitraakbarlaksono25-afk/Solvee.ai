@@ -177,7 +177,71 @@ export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
   cardRadius: 'rounded',
   uiDensity: 'comfortable',
   sidebarStyle: 'default',
+  baseFontSizePx: 16,
+  uiScale: 1,
+  fontSizePreset: 'default',
 };
+
+export const FONT_SIZE_PRESETS: Array<{
+  id: NonNullable<SiteDesignConfig['fontSizePreset']>;
+  label: string;
+  desc: string;
+  baseFontSizePx: number;
+  uiScale: number;
+}> = [
+  {
+    id: 'compact',
+    label: 'Rapat (Compact)',
+    desc: 'Teks kecil & padat — cocok untuk desktop lebar',
+    baseFontSizePx: 14,
+    uiScale: 0.92,
+  },
+  {
+    id: 'default',
+    label: 'Standar',
+    desc: 'Ukuran default Solvee yang direkomendasikan',
+    baseFontSizePx: 16,
+    uiScale: 1,
+  },
+  {
+    id: 'comfortable',
+    label: 'Nyaman Baca',
+    desc: 'Sedikit lebih besar, ramah mata',
+    baseFontSizePx: 17,
+    uiScale: 1.05,
+  },
+  {
+    id: 'large',
+    label: 'Besar',
+    desc: 'Untuk layar jarak jauh / presentasi',
+    baseFontSizePx: 18,
+    uiScale: 1.12,
+  },
+  {
+    id: 'xlarge',
+    label: 'Sangat Besar',
+    desc: 'Aksesibilitas — teks dominan',
+    baseFontSizePx: 20,
+    uiScale: 1.2,
+  },
+];
+
+export const MIN_BASE_FONT_SIZE_PX = 12;
+export const MAX_BASE_FONT_SIZE_PX = 20;
+export const MIN_UI_SCALE = 0.85;
+export const MAX_UI_SCALE = 1.25;
+
+export function clampBaseFontSizePx(raw: unknown): number {
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return DEFAULT_SITE_DESIGN.baseFontSizePx ?? 16;
+  return Math.min(MAX_BASE_FONT_SIZE_PX, Math.max(MIN_BASE_FONT_SIZE_PX, Math.round(num)));
+}
+
+export function clampUiScale(raw: unknown): number {
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return DEFAULT_SITE_DESIGN.uiScale ?? 1;
+  return Math.min(MAX_UI_SCALE, Math.max(MIN_UI_SCALE, Number(num.toFixed(2))));
+}
 
 export interface CssPresetItem {
   id: string;
