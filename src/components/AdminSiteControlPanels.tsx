@@ -24,7 +24,10 @@ import type {
   SiteLandingConfig,
 } from '../types/trading';
 import {
+  clampSiteFontScale,
   CUSTOM_CSS_PRESETS,
+  MAX_SITE_FONT_SCALE,
+  MIN_SITE_FONT_SCALE,
   MOBILE_NAV_OPTIONS,
   parseMobileNavSlots,
   resolveSiteContact,
@@ -35,6 +38,7 @@ import {
   resolveSiteSeo,
   SIDEBAR_NAV_CATALOG,
   SITE_ACCENT_OPTIONS,
+  SITE_FONT_SCALE_OPTIONS,
   SITE_SURFACE_OPTIONS,
 } from '../utils/siteControl';
 
@@ -328,6 +332,105 @@ export const AdminSiteControlPanels: React.FC<AdminSiteControlPanelsProps> = ({
                   <option value="elevated">Bayangan Halus</option>
                 </select>
               </label>
+            </div>
+
+            <div className="pt-4 mt-1 border-t border-slate-100 dark:border-slate-800 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Ukuran Font Website Global
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    Perbesar atau perkecil seluruh tipografi website secara instan tanpa mengubah kode.
+                    Berlaku untuk landing page, dashboard, sidebar, dan semua halaman.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 tabular-nums">
+                    {Math.round((design.fontScale || 1) * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeDraft({
+                        ...draft,
+                        siteDesign: { ...design, fontScale: 1 },
+                      })
+                    }
+                    className="text-[11px] text-rose-600 hover:underline cursor-pointer"
+                  >
+                    Reset 100%
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {SITE_FONT_SCALE_OPTIONS.map((opt) => {
+                  const active = Math.abs((design.fontScale || 1) - opt.id) < 0.001;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() =>
+                        onChangeDraft({
+                          ...draft,
+                          siteDesign: { ...design, fontScale: opt.id },
+                        })
+                      }
+                      className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30'
+                          : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                        {opt.label}
+                      </div>
+                      <div className="text-[10px] text-slate-500 mt-0.5">{opt.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <label className="block space-y-1.5 text-xs">
+                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  Skala Kustom ({Math.round((design.fontScale || 1) * 100)}%)
+                </span>
+                <input
+                  type="range"
+                  min={MIN_SITE_FONT_SCALE}
+                  max={MAX_SITE_FONT_SCALE}
+                  step={0.01}
+                  value={design.fontScale || 1}
+                  onChange={(e) =>
+                    onChangeDraft({
+                      ...draft,
+                      siteDesign: {
+                        ...design,
+                        fontScale: clampSiteFontScale(e.target.value),
+                      },
+                    })
+                  }
+                  className="w-full accent-emerald-600 cursor-pointer"
+                />
+                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                  <span>{Math.round(MIN_SITE_FONT_SCALE * 100)}%</span>
+                  <span>100%</span>
+                  <span>{Math.round(MAX_SITE_FONT_SCALE * 100)}%</span>
+                </div>
+              </label>
+
+              <div className="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+                  Pratinjau Tipografi
+                </div>
+                <div
+                  className="text-slate-900 dark:text-slate-100 leading-snug"
+                  style={{ fontSize: `calc(0.875rem * ${design.fontScale || 1})` }}
+                >
+                  BTC/USDT · Entry $96,420 — Sinyal bullish terdeteksi pada timeframe 4H.
+                </div>
+              </div>
             </div>
           </section>
 
