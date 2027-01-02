@@ -59,6 +59,47 @@ export function isShortTradeParams(params: Pick<TradeParameters, 'side' | 'entry
   return params.takeProfitPrice > 0 && params.entryPrice > 0 && params.takeProfitPrice < params.entryPrice;
 }
 
+/**
+ * Normalisasi & validasi parameter trade sebelum dikirim ke Terminal Trading (Demo/Live).
+ * Mencegah nilai liar (leverage > 50, fee negatif, rasio <= 0, dsb.) yang bisa mem-bypass
+ * guardrail terminal. Mengembalikan salinan bersih dari `TradeParameters` — TIDAK memutasi input.
+ */
+export function sanitizeTradeParametersForExecution(params: TradeParameters): TradeParameters {
+  const safeLeverage = Number.isFinite(params.leverage)
+    ? Math.max(1, Math.min(50, Math.round(params.leverage)))
+    : 1;
+  const safeRiskPercent = Number.isFinite(params.riskPercent)
+    ? Math.max(0.1, Math.min(100, params.riskPercent))
+    : 2;
+  const safeTargetRatio = Number.isFinite(params.targetRatio)
+    ? Math.max(0.1, Math.min(100, params.targetRatio))
+    : 2;
+  const safeFeePercent = Number.isFinite(params.feePercent)
+    ? Math.max(0, Math.min(5, params.feePercent))
+    : 0;
+  const safeCapital = Number.isFinite(params.capital) && params.capital > 0 ? params.capital : 0;
+  const safeEntry = Number.isFinite(params.entryPrice) && params.entryPrice > 0 ? params.entryPrice : 0;
+  const safeTp = Number.isFinite(params.takeProfitPrice) && params.takeProfitPrice > 0 ? params.takeProfitPrice : 0;
+  const safeSl = Number.isFinite(params.stopLossPrice) && params.stopLossPrice > 0 ? params.stopLossPrice : 0;
+  const safeMarginMode = params.marginMode === 'cross' ? 'cross' : 'isolated';
+  const safeCalcMode = params.calcMode === 'auto_tp_from_ratio' ? 'auto_tp_from_ratio' : 'manual_tp_sl';
+
+  return {
+    ...params,
+    capital: safeCapital,
+    leverage: safeLeverage,
+    riskPercent: safeRiskPercent,
+    targetRatio: safeTargetRatio,
+    feePercent: safeFeePercent,
+    marginMode: safeMarginMode,
+    calcMode: safeCalcMode,
+    entryPrice: safeEntry,
+    takeProfitPrice: safeTp,
+    stopLossPrice: safeSl,
+    useRiskAdjustedSizing: Boolean(params.useRiskAdjustedSizing),
+  };
+}
+
 export function computeEffectiveTakeProfit(params: TradeParameters): number {
   const isShort = isShortTradeParams(params);
   if (
