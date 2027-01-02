@@ -1,4 +1,9 @@
-import type { ComputedTradeMetrics, TradeParameters } from '../types/trading';
+import type {
+  ComputedTradeMetrics,
+  SavedPlanExecutionPayload,
+  SavedTradePlan,
+  TradeParameters,
+} from '../types/trading';
 
 export function getPriceDecimals(price: number, currency: 'USD' | 'IDR'): number {
   if (!Number.isFinite(price) || price <= 0) return currency === 'IDR' ? 0 : 2;
@@ -81,6 +86,45 @@ export function computeEffectiveTakeProfit(params: TradeParameters): number {
     }
   }
   return params.takeProfitPrice;
+}
+
+/**
+ * Membangun payload eksekusi lengkap dari sebuah rencana trade tersimpan.
+ * Fungsi ini memastikan modal, leverage, mode margin, risk %, rasio, dan fee
+ * dari kalkulator ikut diteruskan ke terminal demo — bukan hanya TP/SL.
+ */
+export function buildPlanExecutionPayload(plan: SavedTradePlan): SavedPlanExecutionPayload {
+  const params = plan.params;
+  const metrics = computeTradeMetrics(params);
+  const isShort = isShortTradeParams(params);
+  const effectiveTp = computeEffectiveTakeProfit(params);
+
+  return {
+    planId: plan.id,
+    symbol: params.symbol,
+    assetName: params.assetName,
+    timeframe: params.timeframe,
+    currency: params.currency,
+    side: isShort ? 'SHORT' : 'LONG',
+    capital: params.capital,
+    leverage: params.leverage,
+    marginMode: params.marginMode,
+    riskPercent: params.riskPercent,
+    targetRatio: params.targetRatio,
+    calcMode: params.calcMode,
+    feePercent: params.feePercent,
+    useRiskAdjustedSizing: params.useRiskAdjustedSizing,
+    entryPrice: params.entryPrice,
+    takeProfitPrice: effectiveTp,
+    stopLossPrice: params.stopLossPrice,
+    notionalUsd: metrics.positionValue,
+    marginUsd: metrics.marginUsed,
+    quantity: metrics.quantity,
+    actualRatio: metrics.actualRatio,
+    netProfitUsd: metrics.netProfit,
+    netLossUsd: metrics.netLoss,
+    params,
+  };
 }
 
 export function computeTradeMetrics(params: TradeParameters): ComputedTradeMetrics {

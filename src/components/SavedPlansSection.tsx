@@ -1,14 +1,24 @@
 import React from 'react';
 import { Play, Trash2 } from 'lucide-react';
-import type { SavedTradePlan, SavedTradeStatus } from '../types/trading';
-import { computeEffectiveTakeProfit, formatMoney, formatPrice } from '../utils/tradeMath';
+import type { SavedPlanExecutionPayload, SavedTradePlan, SavedTradeStatus } from '../types/trading';
+import {
+  buildPlanExecutionPayload,
+  computeEffectiveTakeProfit,
+  formatMoney,
+  formatPrice,
+} from '../utils/tradeMath';
 
 interface SavedPlansSectionProps {
   plans: SavedTradePlan[];
   isSignedIn: boolean;
   onSignIn: () => void;
   onLoadPlan: (plan: SavedTradePlan) => void;
-  onExecutePlanInDemo?: (plan: SavedTradePlan) => void;
+  /**
+   * Callback eksekusi rencana trade ke terminal demo.
+   * Menerima payload lengkap berisi modal, leverage, mode margin, risk %,
+   * rasio, fee, entry, TP, dan SL yang sudah tersinkron dari kalkulator.
+   */
+  onExecutePlanInDemo?: (payload: SavedPlanExecutionPayload) => void;
   onUpdateStatus: (id: string, status: SavedTradeStatus) => void;
   onDeletePlan: (id: string) => void;
 }
@@ -150,9 +160,9 @@ export const SavedPlansSection: React.FC<SavedPlansSectionProps> = ({
                         {onExecutePlanInDemo && (
                           <button
                             type="button"
-                            onClick={() => onExecutePlanInDemo(plan)}
+                            onClick={() => onExecutePlanInDemo(buildPlanExecutionPayload(plan))}
                             className="px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-600 hover:bg-emerald-700 text-white transition-colors inline-flex items-center gap-1 shadow-xs"
-                            title="Eksekusi langsung ke trading live"
+                            title={`Eksekusi ke terminal demo — modal ${formatMoney(params.capital, params.currency)}, leverage ${params.leverage}x, margin ${params.marginMode}, risk ${params.riskPercent}%, R:R 1:${metrics.actualRatio.toFixed(2)}`}
                           >
                             <Play className="w-3 h-3 fill-white" />
                             <span>Eksekusi</span>
