@@ -1,4 +1,4 @@
-export type AssetClass = 'Crypto' | 'Saham US' | 'Saham IDX' | 'Forex' | 'Komoditas';
+export type AssetClass = 'Crypto' | 'Saham US' | 'Saham IDX' | 'Forex' | 'Komoditas' | 'ETF' | 'Indeks';
 export type AssetCurrency = 'USD' | 'IDR';
 
 export type AssetClassFilter =
@@ -7,7 +7,9 @@ export type AssetClassFilter =
   | 'us_stocks'
   | 'idx_stocks'
   | 'forex'
-  | 'commodities';
+  | 'commodities'
+  | 'etfs'
+  | 'indices';
 
 export interface BullishIndicators {
   rsi14: number;
@@ -27,7 +29,7 @@ export interface BullishAssetPick {
   rank: number;
   symbol: string;
   name: string;
-  assetClass: 'Crypto' | 'Saham US' | 'Saham IDX' | 'Forex' | 'Komoditas';
+  assetClass: AssetClass;
   currency: 'USD' | 'IDR';
   direction?: 'long' | 'short';
   currentPrice: number;
@@ -117,6 +119,51 @@ export interface SavedTradePlan {
   patternName: string;
   params: TradeParameters;
   metrics: ComputedTradeMetrics;
+}
+
+/**
+ * Payload lengkap yang diteruskan saat pengguna menekan "Eksekusi" pada
+ * rencana trade tersimpan. Seluruh parameter kalkulator (modal, leverage,
+ * mode margin, risk %, rasio, fee) ikut disinkronkan agar posisi demo yang
+ * dibuka identik dengan apa yang sudah direncanakan pengguna — bukan hanya
+ * harga TP dan SL saja.
+ */
+export interface SavedPlanExecutionPayload {
+  planId: string;
+  symbol: string;
+  assetName: string;
+  assetClass?: string;
+  timeframe: string;
+  currency: 'USD' | 'IDR';
+  side: TradeSide;
+  /** Modal (dalam mata uang plan) yang dialokasikan untuk trade ini. */
+  capital: number;
+  /** Leverage asli yang dipilih di kalkulator. */
+  leverage: number;
+  marginMode: MarginMode;
+  /** Batas risiko per trade (%) sesuai kalkulator. */
+  riskPercent: number;
+  /** Target rasio R:R yang ditetapkan pengguna. */
+  targetRatio: number;
+  calcMode: RatioCalcMode;
+  feePercent: number;
+  useRiskAdjustedSizing: boolean;
+  entryPrice: number;
+  takeProfitPrice: number;
+  stopLossPrice: number;
+  /** Notional position (USD) hasil perhitungan kalkulator. */
+  notionalUsd: number;
+  /** Margin yang benar-benar terpakai (USD). */
+  marginUsd: number;
+  /** Jumlah unit/koin/lembar hasil perhitungan kalkulator. */
+  quantity: number;
+  /** Rasio R:R aktual hasil perhitungan kalkulator. */
+  actualRatio: number;
+  /** Estimasi profit bersih & rugi bersih (USD) dari kalkulator. */
+  netProfitUsd: number;
+  netLossUsd: number;
+  /** Snapshot parameter asli untuk kebutuhan audit / restore di UI. */
+  params: TradeParameters;
 }
 
 export type NewsCategory =
@@ -309,6 +356,30 @@ export interface CustomPageItem {
   updatedAt?: string;
 }
 
+export type LiveModuleCategory =
+  | 'Analitik'
+  | 'Kalkulator'
+  | 'Simulator'
+  | 'Dashboard'
+  | 'Utilitas'
+  | 'Kustom';
+export type LiveModuleStatus = 'published' | 'draft';
+
+export interface LiveModuleItem {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  category: LiveModuleCategory;
+  htmlCode: string;
+  status: LiveModuleStatus;
+  showInNav: boolean;
+  sortOrder: number;
+  createdBy: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export type SiteAccentColor = 'emerald' | 'indigo' | 'violet' | 'amber' | 'rose' | 'cyan' | 'blue';
 export type SiteSurfaceTheme = 'auto' | 'oled_black' | 'midnight' | 'slate_dark' | 'light';
 export type SiteBannerTone = 'amber' | 'emerald' | 'indigo' | 'rose';
@@ -387,6 +458,7 @@ export interface SiteDesignConfig {
   cardRadius?: 'sharp' | 'rounded' | 'pill';
   uiDensity?: 'compact' | 'comfortable' | 'spacious';
   sidebarStyle?: 'default' | 'minimal' | 'elevated';
+  fontScale?: number;
 }
 
 export interface AppSettingsData {
@@ -823,19 +895,31 @@ export type DrawingToolId =
   | 'trendline'
   | 'extended_line'
   | 'ray'
+  | 'hray'
+  | 'cross_line'
+  | 'info_line'
   | 'arrow'
   | 'hline'
   | 'vline'
   | 'channel'
+  | 'flat_channel'
+  | 'regression_box'
   | 'pitchfork'
   | 'fib'
   | 'fib_ext'
+  | 'fib_fan'
+  | 'gann_box'
   | 'rect'
   | 'ellipse'
+  | 'triangle'
+  | 'abcd_pattern'
   | 'measure'
   | 'price_range'
+  | 'date_range'
+  | 'date_price_range'
   | 'long_pos'
   | 'short_pos'
+  | 'callout'
   | 'brush'
   | 'text';
 
@@ -856,6 +940,13 @@ export interface ChartDrawingObject {
   points: ChartAnchorPoint[];
   color: string;
   lineWidth: number;
+  lineStyle?: 'solid' | 'dashed' | 'dotted';
+  opacity?: number;
+  fillColor?: string;
+  fillOpacity?: number;
+  fontSize?: number;
+  showLabel?: boolean;
+  locked?: boolean;
   text?: string;
   fibLevels?: FibLevelConfig[];
 }
