@@ -119,6 +119,27 @@ export interface SavedTradePlan {
   metrics: ComputedTradeMetrics;
 }
 
+export interface AppliedTradePlanSetup {
+  symbol: string;
+  assetName: string;
+  timeframe: string;
+  currency: 'USD' | 'IDR';
+  side: TradeSide;
+  capital: number;
+  leverage: number;
+  marginMode: MarginMode;
+  riskPercent: number;
+  targetRatio: number;
+  calcMode: RatioCalcMode;
+  feePercent: number;
+  useRiskAdjustedSizing: boolean;
+  entryPrice: number;
+  takeProfitPrice: number;
+  stopLossPrice: number;
+  patternName?: string;
+  appliedNonce: number;
+}
+
 export type NewsCategory =
   | 'all'
   | 'crypto'
