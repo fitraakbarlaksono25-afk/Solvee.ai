@@ -1637,3 +1637,27 @@ export interface CompetitionCopyPayload {
   overlays: ChartOverlayId[];
   subPanes: ChartSubPaneId[];
 }
+
+/**
+ * Payload yang dikirim dari modul Kalkulator / Rencana Trade tersimpan ke Terminal Trading
+ * (Demo atau Live). Berisi SELURUH parameter kalkulator (modal, leverage, rasio, fee, mode margin,
+ * risk-adjusted sizing) — bukan hanya TP & SL — agar eksekusi mereplikasi setup aslinya persis.
+ */
+export interface DemoLaunchSetup {
+  side?: TradeSide;
+  entryPrice?: number;
+  stopLossPrice?: number;
+  takeProfitPrice?: number;
+  leverage?: number;
+  capitalUsd?: number;
+  currency?: 'USD' | 'IDR';
+  riskPercent?: number;
+  marginMode?: MarginMode;
+  targetRatio?: number;
+  calcMode?: RatioCalcMode;
+  feePercent?: number;
+  useRiskAdjustedSizing?: boolean;
+  strategyName?: string;
+  authorName?: string;
+  appliedNonce?: number;
+}
