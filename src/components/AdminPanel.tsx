@@ -316,6 +316,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         hiddenNavCsv: '',
         customCss: '',
         footerTextOverride: '',
+        siteDesign: {
+          ...(settingsDraft.siteDesign || {}),
+          fontFamily: 'system',
+          cardRadius: 'rounded',
+          uiDensity: 'comfortable',
+          sidebarStyle: 'default',
+          fontScale: 1,
+        },
       };
       const saved = await adminSaveAppSettings({
         ...resetSettings,
