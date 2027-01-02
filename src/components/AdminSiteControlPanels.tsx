@@ -35,6 +35,7 @@ import {
   resolveSiteSeo,
   SIDEBAR_NAV_CATALOG,
   SITE_ACCENT_OPTIONS,
+  SITE_FONT_SIZE_OPTIONS,
   SITE_SURFACE_OPTIONS,
 } from '../utils/siteControl';
 
