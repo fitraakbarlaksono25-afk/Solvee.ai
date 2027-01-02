@@ -177,7 +177,28 @@ export const DEFAULT_SITE_DESIGN: SiteDesignConfig = {
   cardRadius: 'rounded',
   uiDensity: 'comfortable',
   sidebarStyle: 'default',
+  fontScale: 1,
 };
+
+export const MIN_SITE_FONT_SCALE = 0.85;
+export const MAX_SITE_FONT_SCALE = 1.25;
+
+export const SITE_FONT_SCALE_OPTIONS: Array<{
+  id: number;
+  label: string;
+  desc: string;
+}> = [
+  { id: 0.9, label: 'Kompak', desc: '90% — Muat lebih banyak data' },
+  { id: 1, label: 'Normal', desc: '100% — Ukuran standar' },
+  { id: 1.1, label: 'Besar', desc: '110% — Lebih mudah dibaca' },
+  { id: 1.2, label: 'Ekstra Besar', desc: '120% — Fokus presentasi' },
+];
+
+export function clampSiteFontScale(raw: unknown): number {
+  const num = typeof raw === 'number' ? raw : Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return DEFAULT_SITE_DESIGN.fontScale || 1;
+  return Math.min(MAX_SITE_FONT_SCALE, Math.max(MIN_SITE_FONT_SCALE, Math.round(num * 100) / 100));
+}
 
 export interface CssPresetItem {
   id: string;
@@ -281,7 +302,11 @@ export function resolveSiteFeatures(appSettings: AppSettingsData): SiteFeaturesC
 }
 
 export function resolveSiteDesign(appSettings: AppSettingsData): SiteDesignConfig {
-  return { ...DEFAULT_SITE_DESIGN, ...(appSettings.siteDesign || {}) };
+  const merged = { ...DEFAULT_SITE_DESIGN, ...(appSettings.siteDesign || {}) };
+  return {
+    ...merged,
+    fontScale: clampSiteFontScale(merged.fontScale),
+  };
 }
 
 export function parseMobileNavSlots(raw?: string): string[] {
