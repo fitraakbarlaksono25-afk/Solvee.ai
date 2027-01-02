@@ -1101,6 +1101,17 @@ function BullScopeWorkspace() {
       themeChunks.push(`.bullscope-shell main { padding: 2rem !important; gap: 2rem !important; }`);
     }
 
+    const fontScale = typeof siteDesignCfg.fontScale === 'number' && siteDesignCfg.fontScale > 0
+      ? siteDesignCfg.fontScale
+      : 1;
+    themeChunks.push(`
+      :root { --solvee-font-scale: ${fontScale}; }
+      .bullscope-shell { font-size: calc(1rem * var(--solvee-font-scale)); }
+      .bullscope-shell .text-\\[10px\\] { font-size: calc(10px * var(--solvee-font-scale)); }
+      .bullscope-shell .text-\\[11px\\] { font-size: calc(11px * var(--solvee-font-scale)); }
+      .bullscope-shell .text-\\[12px\\] { font-size: calc(12px * var(--solvee-font-scale)); }
+    `);
+
     if (siteDesignCfg.sidebarStyle === 'elevated') {
       themeChunks.push(`.bullscope-shell aside { box-shadow: 4px 0 24px -12px rgba(15, 23, 42, 0.25); }`);
     }
